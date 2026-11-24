@@ -31,7 +31,7 @@ See the [sitemap](docs/sitemap.md) for Wix URLs and proposed routes, including `
 
 ## GitHub workflow
 
-Target repository is private `kostaf-website` under the KOSTAF GitHub organization, with `main` as default. The organization URL and remote are pending administrator setup. Work on a branch, run local checks, and open a pull request to `main` once the remote is available. CI installs from the lockfile, then runs lint, type checking, and build.
+The [private KOSTAF repository](https://github.com/kostaf-fia-ui/kostaf-website) belongs to the `kostaf-fia-ui` GitHub organization and uses `main` as the default branch. Work on a branch, run local checks, and open a pull request to `main`. CI installs from the lockfile, then runs lint, type checking, and build.
 
 ## Next handover
 
