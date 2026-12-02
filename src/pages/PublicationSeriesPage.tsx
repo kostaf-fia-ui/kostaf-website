@@ -4,7 +4,7 @@ import { assets } from '../data/home'
 import articleArchive from '../data/publicationArticles.json'
 import '../styles/publication-series.css'
 
-export type ArchiveArticle = { volume: number; title: string; authors: string; date: string; body: string[] }
+export type ArchiveArticle = { volume: number; title: string; authors: string; date: string; body: string[]; image?: string; fullDocument?: string }
 export type SeriesKind = 'fiscal' | 'rujak'
 
 export function getSeriesArticles(kind: SeriesKind): ArchiveArticle[] {
@@ -60,6 +60,7 @@ export function PublicationSeriesPage({ kind }: { kind: SeriesKind }) {
         <div className="pub-results" aria-live="polite">Showing {visible.length} {visible.length === 1 ? 'article' : 'articles'}</div>
         <div className="pub-issues">
           {visible.map((article, index) => <Link className={`pub-issue ${filter === 'All' && !query && index === 0 ? 'pub-issue-featured' : ''}`} key={article.volume} to={`/${isFiscal ? 'fiscals-lab' : 'rujak'}/vol-${article.volume}`}>
+            {article.image && <img className="pub-issue-image" src={article.image} alt={isFiscal ? '' : `RUJAK volume ${article.volume} cover`} loading="lazy" />}
             <span className="pub-issue-top"><span>VOL. {article.volume}</span><span>{category(article.title)}</span></span>
             <strong className="pub-issue-title">{article.title}</strong>
             <span className="pub-issue-author">{article.authors}</span>

@@ -19,11 +19,13 @@ export function PublicationArticlePage({ kind }: { kind: SeriesKind }) {
         <div className="pub-article-meta"><span>VOL. {article.volume}</span><span>{article.date}</span></div>
         <h1>{article.title}</h1>
         <p className="pub-article-byline">By {article.authors}</p>
+        {kind === 'fiscal' && article.image && <img className="pub-article-header-image" src={article.image} alt="" aria-hidden="true" />}
       </div>
     </header>
     <div className="home-wrap pub-article-layout">
       <aside className="pub-article-rail"><span>{series}</span><strong>Vol. {article.volume}</strong><Link to={base}>All articles ↗</Link></aside>
       <div className="pub-article-body">
+        {kind === 'rujak' && article.image && <figure className="pub-article-cover"><img src={article.image} alt={`RUJAK volume ${article.volume} cover`} /><figcaption>RUJAK · Volume {article.volume}</figcaption>{article.fullDocument && <a className="pub-full-document" href={article.fullDocument} target="_blank" rel="noopener noreferrer">Full document <span aria-hidden="true">↗</span></a>}</figure>}
         {kind === 'rujak' && <p className="pub-article-note">Article overview from the KOSTAF RUJAK archive.</p>}
         {article.body.map((paragraph, paragraphIndex) => paragraph === 'REFERENSI' ? <h2 key={paragraphIndex}>References</h2> : <p key={paragraphIndex}>{paragraph}</p>)}
       </div>
