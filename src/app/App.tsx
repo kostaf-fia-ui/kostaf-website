@@ -14,6 +14,7 @@ import { HomePage } from '../pages/HomePage'
 import { AboutPage } from '../pages/AboutPage'
 import { PagePlaceholder } from '../pages/PagePlaceholder'
 import { StudentCornerPage } from '../pages/StudentCornerPage'
+import { RecruitmentPage } from '../pages/RecruitmentPage'
 import { ProgramsPage } from '../pages/ProgramsPage'
 import { TaxcussionPage } from '../pages/TaxcussionPage'
 import { TaxcussionPressPage } from '../pages/TaxcussionPressPage'
@@ -34,6 +35,7 @@ const kostafPagePaths = new Set([
   '/',
   '/about-us-2026',
   studentCornerPath,
+  '/recruitment-2026',
   programsPath,
   taxcussionPath,
   taxcussionPressPath,
@@ -63,6 +65,7 @@ export function App() {
           <Route index element={<HomePage />} />
           <Route path="/about-us-2026" element={<AboutPage />} />
           <Route path={studentCornerPath} element={<StudentCornerPage />} />
+          <Route path="/recruitment-2026" element={<RecruitmentPage />} />
           <Route path={programsPath} element={<ProgramsPage />} />
           <Route path={taxcussionPath} element={<TaxcussionPage />} />
           <Route path={taxcussionPressPath} element={<TaxcussionPressPage />} />

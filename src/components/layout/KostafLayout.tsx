@@ -124,9 +124,9 @@ function HomeNavItems({ disclosureName }: { disclosureName: string }) {
           pathname={pathname.replace(/\/$/, '')}
         />
       ))}
-      <Link className="home-nav-cta" to="/recruitment-2026">
+      <NavLink className="home-nav-cta" to="/recruitment-2026">
         Recruitment
-      </Link>
+      </NavLink>
     </>
   )
 }
@@ -284,7 +284,7 @@ export function KostafLayout() {
         </footer>
       ) : (
         <footer className="home-footer">
-          {!isTaxcussionPage && !isTaxploreEventPage && !pathname.startsWith('/fiscals-lab') && !pathname.startsWith('/rujak') && !['/tax-seminar', '/press-release-tax-seminar', '/tax-update'].includes(pathname.replace(/\/$/, '')) && (
+          {!isTaxcussionPage && !isTaxploreEventPage && !pathname.startsWith('/fiscals-lab') && !pathname.startsWith('/rujak') && !['/tax-seminar', '/press-release-tax-seminar', '/tax-update', '/recruitment-2026'].includes(pathname.replace(/\/$/, '')) && (
             <div className="home-follow">
               <div className="home-follow-inner" data-reveal>
                 <h2>Follow us on</h2>
