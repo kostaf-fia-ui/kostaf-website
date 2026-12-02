@@ -4,7 +4,7 @@ import { assets } from '../data/home'
 import articleArchive from '../data/publicationArticles.json'
 import '../styles/publication-series.css'
 
-export type ArchiveArticle = { volume: number; title: string; authors: string; date: string; body: string[]; image?: string; fullDocument?: string }
+export type ArchiveArticle = { volume: number; title: string; authors: string; date: string; body: string[]; image?: string; headerImage?: string; fullDocument?: string }
 export type SeriesKind = 'fiscal' | 'rujak'
 
 export function getSeriesArticles(kind: SeriesKind): ArchiveArticle[] {
@@ -21,6 +21,7 @@ function category(title: string) {
 export function PublicationSeriesPage({ kind }: { kind: SeriesKind }) {
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(6)
   const isFiscal = kind === 'fiscal'
   const articles = getSeriesArticles(kind)
   const categories = ['All', 'VAT', 'Digital', 'Society', 'Policy']
@@ -28,6 +29,7 @@ export function PublicationSeriesPage({ kind }: { kind: SeriesKind }) {
     (filter === 'All' || category(article.title) === filter) &&
     `${article.title} ${article.authors}`.toLocaleLowerCase().includes(query.toLocaleLowerCase())
   ), [articles, filter, query])
+  const shown = isFiscal ? visible : visible.slice(0, visibleCount)
   const seriesName = isFiscal ? 'Fiscal’s Lab' : 'RUJAK'
 
   return <div className={`pub-page pub-${kind}`}>
@@ -52,21 +54,22 @@ export function PublicationSeriesPage({ kind }: { kind: SeriesKind }) {
       <div className="home-wrap">
         <div className="pub-archive-heading">
           <div><h2>{isFiscal ? <>Explore the <em>lab.</em></> : <>Inside <em>RUJAK.</em></>}</h2><p>{articles.length} articles from the KOSTAF archive. Select one to read it here.</p></div>
-          <label className="pub-search"><span className="sr-only">Search articles</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by title or author" type="search" /></label>
+          <label className="pub-search"><span className="sr-only">Search articles</span><input value={query} onChange={(event) => { setQuery(event.target.value); setVisibleCount(6) }} placeholder="Search by title or author" type="search" /></label>
         </div>
         <div className="pub-filters" role="group" aria-label="Filter articles by topic">
-          {categories.map((item) => <button key={item} type="button" className={filter === item ? 'is-active' : ''} onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</button>)}
+          {categories.map((item) => <button key={item} type="button" className={filter === item ? 'is-active' : ''} onClick={() => { setFilter(item); setVisibleCount(6) }} aria-pressed={filter === item}>{item}</button>)}
         </div>
-        <div className="pub-results" aria-live="polite">Showing {visible.length} {visible.length === 1 ? 'article' : 'articles'}</div>
+        <div className="pub-results" aria-live="polite">Showing {shown.length} of {visible.length} {visible.length === 1 ? 'article' : 'articles'}</div>
         <div className="pub-issues">
-          {visible.map((article, index) => <Link className={`pub-issue ${filter === 'All' && !query && index === 0 ? 'pub-issue-featured' : ''}`} key={article.volume} to={`/${isFiscal ? 'fiscals-lab' : 'rujak'}/vol-${article.volume}`}>
+          {shown.map((article, index) => <article className={`pub-issue ${filter === 'All' && !query && index === 0 ? 'pub-issue-featured' : ''}`} key={article.volume}>
             {article.image && <img className="pub-issue-image" src={article.image} alt={isFiscal ? '' : `RUJAK volume ${article.volume} cover`} loading="lazy" />}
             <span className="pub-issue-top"><span>VOL. {article.volume}</span><span>{category(article.title)}</span></span>
-            <strong className="pub-issue-title">{article.title}</strong>
+            <Link className="pub-issue-title" to={`/${isFiscal ? 'fiscals-lab' : 'rujak'}/vol-${article.volume}`}>{article.title}</Link>
             <span className="pub-issue-author">{article.authors}</span>
-            <span className="pub-issue-bottom"><span>{article.date}</span><span>Read more ↗</span></span>
-          </Link>)}
+            <span className="pub-issue-bottom"><span>{article.date}</span><span className="pub-issue-actions"><Link to={`/${isFiscal ? 'fiscals-lab' : 'rujak'}/vol-${article.volume}`}>Read more ↗</Link>{article.fullDocument && <a href={article.fullDocument} target="_blank" rel="noopener noreferrer">Full document ↗</a>}</span></span>
+          </article>)}
         </div>
+        {!isFiscal && visibleCount < visible.length && <button className="pub-load-more" type="button" onClick={() => setVisibleCount((count) => count + 6)}>Load more <span aria-hidden="true">↓</span></button>}
         {visible.length === 0 && <p className="pub-empty">No articles match your search. Try another topic or keyword.</p>}
       </div>
     </section>

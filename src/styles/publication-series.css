@@ -42,23 +42,28 @@
 .pub-issue > :not(.pub-issue-image) { position: relative; z-index: 1; }
 .pub-issue:hover { transform: translateY(-5px); box-shadow: 0 20px 38px #18467520; }
 .pub-issue-featured { grid-column: span 2; background: linear-gradient(135deg, #fff0dc, #d7edee); }
-.pub-rujak .pub-issue-featured { background: linear-gradient(135deg, #ede4f5, #e2f4d4); }
+.pub-rujak .pub-issue-featured { grid-column: auto; background: linear-gradient(135deg, #ede4f5, #e2f4d4); }
 .pub-issue-top, .pub-issue-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pub-issue-top { color: var(--deep); font-size: .72rem; font-weight: 850; letter-spacing: .09em; }
 .pub-issue-top span:last-child { color: var(--accent); }
-.pub-issue-title { display: block; margin: 24px 0 14px; font-size: clamp(1.3rem, 1.7vw, 1.8rem); line-height: 1.18; letter-spacing: -.04em; }
+.pub-issue-title { display: block; margin: 24px 0 14px; color: var(--ink); font-size: clamp(1.3rem, 1.7vw, 1.8rem); font-weight: 750; line-height: 1.18; letter-spacing: -.04em; }
+.pub-issue-title:hover { color: var(--deep); }
 .pub-issue-featured .pub-issue-title { max-width: 29ch; font-size: clamp(1.8rem, 2.6vw, 2.8rem); }
 .pub-issue-author { display: -webkit-box; overflow: hidden; color: #60758a; font-size: .85rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .pub-issue-bottom { margin-top: auto; padding-top: 22px; color: #60758a; font-size: .8rem; }
-.pub-issue-bottom span:last-child { color: var(--deep); font-weight: 800; }
+.pub-issue-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px 14px; }
+.pub-issue-actions a { color: var(--deep); font-weight: 800; white-space: nowrap; }
+.pub-issue-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pub-rujak .pub-issue { display: grid; grid-template-columns: minmax(95px, 31%) 1fr; grid-template-rows: auto 1fr auto auto; column-gap: 17px; align-items: start; }
-.pub-rujak .pub-issue-image { position: static; grid-column: 1; grid-row: 1 / 5; width: 100%; height: 100%; min-height: 225px; max-height: 340px; object-fit: contain; object-position: top; opacity: 1; filter: none; border-radius: 9px; box-shadow: 0 9px 20px #17335c29; }
+.pub-rujak .pub-issue-image { position: static; grid-column: 1; grid-row: 1 / 5; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; object-fit: contain; object-position: top; align-self: start; opacity: 1; filter: none; border-radius: 9px; box-shadow: 0 9px 20px #17335c29; }
 .pub-rujak .pub-issue > :not(.pub-issue-image) { grid-column: 2; }
 .pub-rujak .pub-issue-title { margin: 15px 0 10px; font-size: clamp(1.05rem, 1.35vw, 1.45rem); }
-.pub-rujak .pub-issue-featured .pub-issue-title { font-size: clamp(1.5rem, 2.2vw, 2.4rem); }
+.pub-rujak .pub-issue-featured .pub-issue-title { font-size: clamp(1.05rem, 1.35vw, 1.45rem); }
 .pub-rujak .pub-issue-bottom { align-self: end; }
 .pub-empty { padding: 40px; border: 1px dashed #9ab7c9; text-align: center; }
+.pub-load-more { display: flex; align-items: center; gap: 28px; margin: 32px auto 0; padding: 13px 24px; border: 1px solid var(--deep); border-radius: 100px; background: #fff; color: var(--deep); cursor: pointer; font: inherit; font-weight: 800; }
+.pub-load-more:hover { background: var(--deep); color: #fff; }
 @keyframes pub-spin { to { transform: rotate(360deg); } }
 @media (max-width: 850px) { .pub-hero-inner { grid-template-columns: 1fr 1fr; } .pub-hero h1 { font-size: clamp(4.5rem, 9vw, 7rem); } .pub-hero-visual { min-height: 350px; } .pub-issues { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .pub-hero-inner { grid-template-columns: 1fr; min-height: 0; } .pub-rujak .pub-hero-copy { order: 1; } .pub-rujak .pub-hero-visual { order: 2; } .pub-hero-heading { padding-block: 45px 20px; } .pub-hero h1 { font-size: clamp(4.7rem, 17vw, 7rem); } .pub-hero-visual { min-height: 280px; } .pub-hero-frame { width: min(70%, 280px); } .pub-hero-flower { width: 60px; left: 6%; } .pub-archive-heading { display: block; } .pub-search input { width: 100%; margin-top: 23px; } .pub-issues, .pub-rujak .pub-issues { grid-template-columns: 1fr; } .pub-issue-featured { grid-column: auto; } .pub-issue { min-height: 235px; } .pub-rujak .pub-issue { grid-template-columns: minmax(100px, 33%) 1fr; padding: 16px; } .pub-rujak .pub-issue-image { min-height: 190px; } }
+@media (max-width: 600px) { .pub-hero-inner { grid-template-columns: 1fr; min-height: 0; } .pub-rujak .pub-hero-copy { order: 1; } .pub-rujak .pub-hero-visual { order: 2; } .pub-hero-heading { padding-block: 45px 20px; } .pub-hero h1 { font-size: clamp(4.7rem, 17vw, 7rem); } .pub-hero-visual { min-height: 280px; } .pub-hero-frame { width: min(70%, 280px); } .pub-hero-flower { width: 60px; left: 6%; } .pub-archive-heading { display: block; } .pub-search input { width: 100%; margin-top: 23px; } .pub-issues, .pub-rujak .pub-issues { grid-template-columns: 1fr; } .pub-issue-featured { grid-column: auto; } .pub-issue { min-height: 235px; } .pub-rujak .pub-issue { grid-template-columns: minmax(100px, 33%) 1fr; padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .pub-hero-flower { animation: none; } .pub-issue { transition: none; } }
