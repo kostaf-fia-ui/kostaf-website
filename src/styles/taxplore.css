@@ -1,0 +1,263 @@
+.taxplore-page {
+  --taxplore-ink: #090739;
+  --taxplore-purple: #5124a2;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 54px) 24px 76px;
+  background:
+    radial-gradient(ellipse at 9% 11%, rgb(139 91 255 / 38%), transparent 34%),
+    radial-gradient(ellipse at 89% 44%, rgb(40 51 247 / 28%), transparent 34%),
+    linear-gradient(
+      180deg,
+      #1c2248 0%,
+      #152cfd 14.2%,
+      #5c2bac 36%,
+      #583bdc 54%,
+      #070742 76%
+    );
+}
+
+.taxplore-page::before,
+.taxplore-page::after {
+  position: absolute;
+  z-index: 0;
+  width: min(48vw, 600px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(214 200 255 / 17%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.taxplore-page::before {
+  top: 20%;
+  left: -32%;
+  box-shadow:
+    0 0 0 36px rgb(214 200 255 / 4%),
+    0 0 0 72px rgb(214 200 255 / 4%);
+}
+
+.taxplore-page::after {
+  right: -36%;
+  bottom: 3%;
+  box-shadow:
+    0 0 0 36px rgb(214 200 255 / 4%),
+    0 0 0 72px rgb(214 200 255 / 4%);
+}
+
+.taxplore-page-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+}
+
+.taxplore-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px 2px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.taxplore-back-link:hover {
+  color: #fff;
+  transform: translateX(-3px);
+}
+
+.taxplore-poster-stack {
+  position: relative;
+  width: min(100%, 980px);
+  margin-inline: auto;
+  padding-top: 112px;
+}
+
+.taxplore-logo-lockup {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: clamp(150px, 23.6%, 231px);
+  transform: translateX(-50%);
+}
+
+.taxplore-logo-lockup img,
+.taxplore-welcome-poster,
+.taxplore-main-poster-background,
+.taxplore-contact-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.taxplore-welcome-poster {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -25px;
+  border-radius: 3px;
+  box-shadow: 0 20px 54px rgb(10 2 55 / 20%);
+}
+
+.taxplore-main-poster {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+
+.taxplore-main-poster-background {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: fill;
+}
+
+.taxplore-competition-logos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.taxplore-competition-logo {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.taxplore-competition-logo:hover,
+.taxplore-competition-logo:focus-visible {
+  z-index: 2;
+  filter: drop-shadow(0 8px 12px rgb(9 7 57 / 32%));
+  transform: translateY(-4px) scale(1.035);
+}
+
+.taxplore-competition-logo:focus-visible,
+.taxplore-event-buttons a:focus-visible {
+  outline: 3px solid #c8f8ff;
+  outline-offset: 5px;
+  border-radius: 16px;
+}
+
+.taxplore-competition-logo img,
+.taxplore-event-buttons img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.taxplore-art-accountax {
+  top: 47.95%;
+  left: 17.96%;
+  width: 24.9%;
+}
+
+.taxplore-art-tec {
+  top: 63.5%;
+  left: 28.37%;
+  width: 43.27%;
+}
+
+.taxplore-art-taxtion {
+  top: 47.95%;
+  left: 59.08%;
+  width: 24.9%;
+}
+
+.taxplore-event-buttons {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.taxplore-event-buttons a {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.taxplore-event-buttons a:first-child {
+  top: 75.5%;
+  left: 36.63%;
+  width: 26.73%;
+}
+
+.taxplore-event-buttons a:last-child {
+  top: 89%;
+  left: 30.1%;
+  width: 39.8%;
+}
+
+.taxplore-event-buttons a:hover,
+.taxplore-event-buttons a:focus-visible {
+  filter: drop-shadow(0 8px 12px rgb(9 7 57 / 30%));
+  transform: translateY(-3px);
+}
+
+.taxplore-event-buttons img {
+  mix-blend-mode: screen;
+}
+
+.taxplore-contact-poster {
+  margin-top: 1px;
+  border-radius: 3px;
+  box-shadow: 0 22px 54px rgb(10 2 55 / 24%);
+}
+
+@media (max-width: 650px) {
+  .taxplore-page {
+    padding: 22px 14px 48px;
+  }
+
+  .taxplore-back-link {
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+  }
+
+  .taxplore-poster-stack {
+    padding-top: clamp(76px, 17vw, 108px);
+  }
+
+  .taxplore-welcome-poster,
+  .taxplore-contact-poster {
+    border-radius: 2px;
+  }
+
+  .taxplore-main-poster {
+    border-radius: 2px;
+  }
+
+  .taxplore-event-buttons a:first-child {
+    top: 75.5%;
+    left: 36.63%;
+    width: 26.73%;
+  }
+
+  .taxplore-event-buttons a:last-child {
+    top: 89%;
+    left: 30.1%;
+    width: 39.8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taxplore-back-link,
+  .taxplore-competition-logo,
+  .taxplore-event-buttons a {
+    transition: none;
+  }
+}

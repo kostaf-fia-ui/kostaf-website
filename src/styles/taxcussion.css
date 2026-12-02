@@ -1,0 +1,1257 @@
+.taxcussion-page {
+  --taxcussion-ink: #122d4e;
+  --taxcussion-muted: #435d76;
+  --taxcussion-line: #cddfee;
+  color: var(--taxcussion-ink);
+  background: #f8fcff;
+}
+
+.taxcussion-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(1.6rem, 4vw, 3.2rem);
+  background:
+    radial-gradient(ellipse at 90% 24%, #195c9a, transparent 60%),
+    radial-gradient(ellipse at 15% 106%, #136e7d, transparent 60%),
+    radial-gradient(ellipse at 97% 110%, #584083, transparent 57%), #101e49;
+  color: #f5fbff;
+}
+
+.taxcussion-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 100% 0%,
+    transparent 0 49px,
+    #8be8f73a 50px 51px,
+    transparent 52px 72px
+  );
+  mask-image: linear-gradient(115deg, transparent 25%, #000 80%);
+  pointer-events: none;
+  content: '';
+}
+
+.taxcussion-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  color: #c6e5ff;
+  font-size: 0.88rem;
+  font-weight: 750;
+  text-underline-offset: 0.26em;
+}
+
+.taxcussion-back:hover {
+  text-decoration: underline;
+}
+
+.taxcussion-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4.9vw, 4.5rem);
+  padding-block: clamp(0.85rem, 2vw, 1.5rem) clamp(1.65rem, 4vw, 3.35rem);
+}
+
+.taxcussion-copy h1 {
+  margin: 0 0 0.85rem;
+}
+
+.taxcussion-copy h1 img {
+  display: block;
+  width: min(100%, 485px);
+  height: auto;
+}
+
+.taxcussion-theme {
+  margin: 1.15rem 0 0;
+}
+
+.taxcussion-theme img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1500 / 107;
+}
+
+.taxcussion-subtitle {
+  max-width: 36ch;
+  margin: 0.48rem 0 1.25rem;
+  color: #e4f7ff;
+  font-size: clamp(1rem, 1.85vw, 1.28rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.taxcussion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.taxcussion-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.52rem 0.8rem;
+  border: 1px solid #a8dcfa8c;
+  border-radius: 9px;
+  color: #f1faff;
+  font-size: 0.86rem;
+  font-weight: 750;
+  transition: background-color 180ms ease;
+}
+
+.taxcussion-actions a:first-child {
+  border-color: #a8eaf4;
+  background: #a8eaf4;
+  color: #12334d;
+}
+
+.taxcussion-actions a:hover {
+  background: #ffffff26;
+}
+
+.taxcussion-actions a:first-child:hover {
+  background: #d9faff;
+}
+
+.taxcussion-hero-mosaic {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+}
+
+.taxcussion-hero-mosaic::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.6rem -0.65rem -0.65rem 0.6rem;
+  border: 1px solid #a3edff5c;
+  border-radius: 21px 32px 21px 31px;
+  background: linear-gradient(145deg, #2fc1ee37, #9854d441 73%, #81dccb40);
+  pointer-events: none;
+  content: '';
+}
+
+.taxcussion-hero-mosaic::after {
+  position: absolute;
+  z-index: -2;
+  bottom: -1.25rem;
+  left: -1.8rem;
+  width: 7.25rem;
+  height: 5.5rem;
+  background: radial-gradient(circle, #b8effc97 1px, transparent 1.4px) 0 0 /
+    10px 10px;
+  mask-image: linear-gradient(135deg, transparent, #000 45%, transparent 86%);
+  pointer-events: none;
+  content: '';
+}
+
+.taxcussion-hero-moment {
+  --moment-accent: #d4b2ff;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #c3eaff7c;
+  border-radius: 13px;
+  background: #102b54;
+  box-shadow: 0 11px 24px #03162d45;
+}
+
+.taxcussion-hero-moment:first-child {
+  --moment-accent: #8de9f5;
+  grid-column: 1 / -1;
+  border-radius: 17px;
+}
+
+.taxcussion-hero-moment:nth-child(3) {
+  --moment-accent: #c7f7a2;
+}
+
+.taxcussion-hero-moment img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+  object-position: center 47%;
+}
+
+.taxcussion-hero-moment:first-child img {
+  aspect-ratio: 2.25;
+}
+
+.taxcussion-hero-moment figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.39rem 0.65rem;
+  color: #e7f6ff;
+  font-size: clamp(0.71rem, 1.12vw, 0.86rem);
+  font-weight: 750;
+}
+
+.taxcussion-hero-moment figcaption::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--moment-accent);
+  box-shadow: 0 0 9px var(--moment-accent);
+  content: '';
+}
+
+.taxcussion-hero-spark {
+  position: absolute;
+  z-index: 1;
+  top: -1.45rem;
+  right: -0.85rem;
+  width: clamp(38px, 4.1vw, 59px);
+  height: auto;
+  filter: drop-shadow(0 5px 10px #061c4f57);
+  pointer-events: none;
+}
+
+.taxcussion-hero-bloom {
+  position: absolute;
+  z-index: 1;
+  top: -1.5rem;
+  left: -0.82rem;
+  width: clamp(31px, 3.2vw, 46px);
+  height: auto;
+  filter: drop-shadow(0 5px 9px #061c4f55);
+  pointer-events: none;
+}
+
+.taxcussion-facts {
+  display: grid;
+  gap: 1rem 1.6rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #9ad9f56b;
+}
+
+.taxcussion-facts {
+  grid-template-columns: 0.85fr 0.95fr 1.2fr;
+}
+
+.taxcussion-facts > div {
+  padding-left: 0.65rem;
+  border-left: 2px solid #8de9f5ba;
+}
+
+.taxcussion-facts > div:nth-child(2) {
+  border-color: #c7f7a2c2;
+}
+
+.taxcussion-facts > div:nth-child(3) {
+  border-color: #d4b2ffc2;
+}
+
+.taxcussion-page dt {
+  margin-bottom: 0.23rem;
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+.taxcussion-page dd {
+  margin: 0;
+  font-weight: 750;
+}
+
+.taxcussion-facts dt {
+  color: #b7dff4;
+}
+
+.taxcussion-page h2 {
+  color: var(--taxcussion-ink);
+  font-size: clamp(1.9rem, 3.75vw, 3.4rem);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.taxcussion-about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.6rem, 7.5vw, 7rem);
+  border-bottom: 1px solid #d9e8f5;
+  background:
+    radial-gradient(ellipse at 12% 100%, #b9eaf24a, transparent 42%),
+    radial-gradient(ellipse at 91% 7%, #e7d6ff8a, transparent 34%),
+    linear-gradient(120deg, #f7fcff 0%, #f1f7ff 53%, #fff9f2 100%);
+}
+
+.taxcussion-about::before,
+.taxcussion-about::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(270px, 35vw, 510px);
+  aspect-ratio: 1;
+  border: 1px solid #73bfe31e;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.taxcussion-about::before {
+  top: -62%;
+  left: -9%;
+  box-shadow:
+    0 0 0 31px #73bfe30b,
+    0 0 0 64px #73bfe309,
+    0 0 0 100px #73bfe306;
+}
+
+.taxcussion-about::after {
+  right: -14%;
+  bottom: -88%;
+  border-color: #a967ce20;
+  box-shadow:
+    0 0 0 31px #a967ce0b,
+    0 0 0 65px #a967ce09;
+}
+
+.taxcussion-about-layout {
+  display: grid;
+  gap: clamp(1.45rem, 3vw, 2.4rem);
+}
+
+.taxcussion-about-heading {
+  position: relative;
+  max-width: 1200px;
+  padding-left: clamp(0rem, 3.2vw, 2.8rem);
+}
+
+.taxcussion-about-heading h2 {
+  margin: 0;
+  font-size: clamp(2.15rem, 4.25vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+}
+
+.taxcussion-about-heading h2 em {
+  color: transparent;
+  background: linear-gradient(95deg, #1689b5, #397de1 53%, #8361bd);
+  background-clip: text;
+  font-family: var(--font-display, 'Lora', Georgia, serif);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+.taxcussion-about-heading > p {
+  max-width: none;
+  margin: 0.8rem 0 0;
+  color: var(--taxcussion-muted);
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  line-height: 1.65;
+  white-space: nowrap;
+}
+
+.taxcussion-about-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(310px, 0.82fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2.3vw, 2rem);
+  margin-top: clamp(0.45rem, 1.7vw, 1.3rem);
+  padding: clamp(0.7rem, 1.5vw, 1.2rem);
+  border: 1px solid #b9d2e9;
+  border-radius: 26px;
+  background: #ffffffa6;
+  box-shadow:
+    0 22px 70px #234c7220,
+    inset 0 1px 0 #fff;
+  backdrop-filter: blur(12px);
+}
+
+.taxcussion-about-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.2rem, 3vw, 2.65rem);
+  border: 1px solid #d5e7f4;
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 0% 100%, #b5ebee42, transparent 57%),
+    linear-gradient(145deg, #fff, #f7fbff 75%);
+}
+
+.taxcussion-about-copy p {
+  margin: 1rem 0 0;
+  color: var(--taxcussion-muted);
+  font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+  line-height: 1.78;
+}
+
+.taxcussion-about-copy strong {
+  color: #183e70;
+}
+
+.taxcussion-about-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 300px;
+  padding: clamp(1rem, 2vw, 1.8rem);
+  border: 1px solid #c5caed;
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 60% 38%, #d8f7f6 0%, #d8f7f600 58%),
+    radial-gradient(ellipse at 80% 92%, #ded8ff 0%, #ded8ff00 58%),
+    linear-gradient(145deg, #eaf7ff, #f0ecff 72%, #fff5f3);
+}
+
+.taxcussion-about-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(82%, 320px);
+  aspect-ratio: 1;
+  border: 1px solid #568ce51f;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 25px #568ce50a,
+    0 0 0 53px #568ce508;
+  animation: taxcussion-about-orbit 24s linear infinite;
+  pointer-events: none;
+}
+
+.taxcussion-about-flower {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  right: 7%;
+  width: clamp(42px, 5vw, 68px);
+  height: auto;
+  opacity: 0.78;
+  animation: taxcussion-about-flower 16s linear infinite;
+}
+
+.taxcussion-linkedin {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(100%, 390px);
+  padding: 0.75rem 0.75rem 0.8rem;
+  border: 1px solid #fff;
+  border-radius: 17px;
+  background: #fffffff0;
+  box-shadow: 0 18px 40px #253e8026;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.taxcussion-linkedin img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1500 / 1010;
+  object-fit: contain;
+}
+
+.taxcussion-linkedin > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.55rem 0.2rem 0;
+  color: #2a547f;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.taxcussion-linkedin:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 24px 48px #253e8033;
+}
+
+.taxcussion-about-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.taxcussion-about-sectors span {
+  padding: 0.38rem 0.62rem;
+  border: 1px solid #ffffffc9;
+  border-radius: 999px;
+  background: #ffffffb3;
+  color: #3c5c7d;
+  font-size: 0.69rem;
+  font-weight: 750;
+  box-shadow: 0 4px 12px #355b8510;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes taxcussion-about-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes taxcussion-about-flower {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.taxcussion-discussion {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.4rem, 7.2vw, 6.8rem);
+  background:
+    radial-gradient(ellipse at 8% 104%, #0d7d8973, transparent 45%),
+    radial-gradient(ellipse at 100% 0%, #7950b359, transparent 40%),
+    linear-gradient(120deg, #102b58, #142d61 55%, #211d55);
+  color: #f5fbff;
+  scroll-margin-top: 95px;
+}
+
+.taxcussion-discussion::before {
+  position: absolute;
+  z-index: -1;
+  top: -50%;
+  right: -9%;
+  width: clamp(350px, 53vw, 720px);
+  aspect-ratio: 1;
+  border: 1px solid #8aeaf632;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 32px #8aeaf60c,
+    0 0 0 67px #8aeaf609,
+    0 0 0 110px #c795ff08;
+  animation: taxcussion-discussion-orbit 36s linear infinite;
+  content: '';
+  pointer-events: none;
+}
+
+.taxcussion-discussion::after {
+  position: absolute;
+  z-index: -1;
+  top: 30%;
+  right: 16%;
+  width: 11px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #80f3ee;
+  box-shadow: 0 0 22px 7px #65e9ee82;
+  animation: taxcussion-discussion-orbit 18s linear infinite reverse;
+  content: '';
+  pointer-events: none;
+}
+
+.taxcussion-discussion .home-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.taxcussion-discussion-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(1.55rem, 3.5vw, 2.6rem);
+}
+
+.taxcussion-discussion-heading > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #a8eff1;
+  font-size: 0.73rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.taxcussion-discussion-heading > div > span::before {
+  width: 22px;
+  height: 3px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #55e4db, #a68bff);
+  content: '';
+}
+
+.taxcussion-discussion h2 {
+  margin: 0.45rem 0 0;
+  color: #f5fbff;
+  font-size: clamp(2.1rem, 4.5vw, 4.4rem);
+  letter-spacing: -0.055em;
+}
+
+.taxcussion-discussion-heading > p {
+  max-width: 35ch;
+  margin: 0 0 0.35rem;
+  color: #d0def2;
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.taxcussion-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.9rem, 2.2vw, 1.7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: topic;
+}
+
+.taxcussion-topics li {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #b8daef6e;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #f5fbff, #fff 60%, #f4f2ff);
+  box-shadow: 0 18px 48px #07173340;
+  color: var(--taxcussion-ink);
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.taxcussion-topics li:nth-child(2) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.taxcussion-topics li:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 28px 55px #07173356;
+}
+
+.taxcussion-topics figure {
+  position: relative;
+  overflow: hidden;
+  height: clamp(200px, 24vw, 320px);
+  margin: 0;
+  background: #18375d;
+}
+
+.taxcussion-topics figure::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #081c36b8);
+  content: '';
+  pointer-events: none;
+}
+
+.taxcussion-topics figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.taxcussion-topics li:hover figure img {
+  transform: scale(1.045);
+}
+
+.taxcussion-topics figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 0.85rem;
+  left: 1rem;
+  color: #f7fbff;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.taxcussion-topic-copy {
+  padding: clamp(1.1rem, 2.25vw, 1.75rem);
+}
+
+.taxcussion-topic-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #52708c;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.taxcussion-topic-label > span {
+  display: grid;
+  width: 31px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9f8f8, #e3e1ff);
+  color: #284a78;
+  font-size: 0.67rem;
+  letter-spacing: 0;
+}
+
+.taxcussion-topics h3 {
+  max-width: 21ch;
+  margin-top: 0.85rem;
+  color: #15335d;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.taxcussion-topics p {
+  max-width: 55ch;
+  margin: 0.72rem 0 0;
+  color: var(--taxcussion-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.taxcussion-page h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.taxcussion-resources {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(2.65rem, 6vw, 5.4rem);
+  background:
+    radial-gradient(ellipse at 10% 8%, #4e318a85, transparent 59%),
+    linear-gradient(117deg, #101e54ed, #124981d9),
+    url('/assets/home/hero-campus.jpg') center 50% / cover;
+  scroll-margin-top: 90px;
+}
+
+.taxcussion-resources::after {
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  right: -3.5rem;
+  width: clamp(110px, 22vw, 310px);
+  aspect-ratio: 1;
+  background: url('/assets/home/tile.png') center / contain no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+  content: '';
+}
+
+.taxcussion-resources h2 {
+  color: white;
+  font-size: clamp(2.15rem, 5.6vw, 4.6rem);
+}
+
+.taxcussion-resources h2 em {
+  color: #9beeff;
+  font-family: Lora, Georgia, serif;
+  font-size: 0.97em;
+  font-weight: 600;
+}
+
+.taxcussion-resource-list,
+.taxcussion-media-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.taxcussion-resource-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.85vw, 1.3rem);
+  margin: clamp(1.4rem, 3vw, 2.45rem) 0 0;
+}
+
+.taxcussion-resource-mint {
+  --resource-accent: #a8f5bd;
+}
+
+.taxcussion-resource-orchid {
+  --resource-accent: #ffbbf0;
+}
+
+.taxcussion-resource-blue {
+  --resource-accent: #a8e5ff;
+}
+
+.taxcussion-resource-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.45rem;
+  height: 100%;
+  padding: clamp(0.6rem, 1.4vw, 1.05rem);
+  border: 1px solid #cce8ff61;
+  border-radius: 17px;
+  background: linear-gradient(142deg, #ffffff24, #0b214a96);
+  color: white;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.taxcussion-resource-card:is(:hover, [aria-expanded='true']) {
+  border-color: var(--resource-accent);
+  background-color: #ffffff25;
+}
+
+.taxcussion-resource-card img {
+  display: block;
+  justify-self: center;
+  width: min(94%, 260px);
+  aspect-ratio: 1.18;
+  object-fit: contain;
+  transition: transform 190ms ease;
+}
+
+.taxcussion-resource-card:hover img {
+  transform: translateY(-4px) rotate(-1.2deg);
+}
+
+.taxcussion-resource-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.18rem 0.12rem;
+  border-top: 1px solid #d5e7ff4f;
+  font-size: clamp(0.77rem, 1.23vw, 0.94rem);
+  font-weight: 700;
+}
+
+.taxcussion-resource-title {
+  display: none;
+}
+
+.taxcussion-resource-indicator {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--resource-accent);
+  color: #132650;
+  font-size: 1rem;
+}
+
+.taxcussion-resource-panel {
+  margin-top: 1.1rem;
+  padding: clamp(1rem, 3.8vw, 2.6rem);
+  border: 1px solid #a0d5ed;
+  border-radius: 17px;
+  background: #f8fcff;
+  scroll-margin-top: 93px;
+}
+
+.taxcussion-resource-panel > h3,
+.taxcussion-booklet h3 {
+  font-size: clamp(1.55rem, 3vw, 2.65rem);
+  letter-spacing: -0.045em;
+}
+
+.taxcussion-media-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.taxcussion-media-list li {
+  padding: 0.85rem;
+  border: 1px solid var(--taxcussion-line);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.taxcussion-media-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 116px;
+  height: 52px;
+  padding: 0.27rem 0.55rem;
+  border: 1px solid #dce8f4;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #fff, #f6faff);
+}
+
+.taxcussion-media-logo img {
+  display: block;
+  width: auto;
+  max-width: 136px;
+  height: 100%;
+  object-fit: contain;
+}
+
+.taxcussion-resource-panel h4 {
+  margin: 0.3rem 0 0;
+  font-size: 1.03rem;
+  font-weight: 800;
+}
+
+.taxcussion-media-list p,
+.taxcussion-booklet p {
+  margin: 0.45rem 0 0.65rem;
+  color: var(--taxcussion-muted);
+  line-height: 1.6;
+}
+
+.taxcussion-media-list a,
+.taxcussion-booklet-links a {
+  color: #165986;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.taxcussion-booklet {
+  display: grid;
+  grid-template-columns: minmax(85px, 160px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 3.5vw, 2.25rem);
+}
+
+.taxcussion-booklet-cover {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px #0a234b33;
+}
+
+.taxcussion-booklet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+}
+
+.taxcussion-gallery {
+  padding-block: clamp(2.5rem, 5.2vw, 4.5rem);
+}
+
+.taxcussion-gallery-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+  width: min(100%, 850px);
+  margin: 0 auto 1rem;
+}
+
+.taxcussion-gallery-heading > div > span {
+  color: #527e9f;
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.taxcussion-gallery-heading h2 {
+  margin: 0.2rem 0 0;
+  color: #15375d;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.taxcussion-gallery-heading-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.7rem;
+  border: 1px solid #c9dff0;
+  border-radius: 999px;
+  background: #fff;
+  color: #234f7a;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+}
+
+.taxcussion-gallery-heading-count > span {
+  color: #91a7bb;
+}
+
+.taxcussion-spotlight {
+  position: relative;
+  width: min(100%, 850px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #b5d3e6;
+  border-radius: clamp(14px, 2.4vw, 24px);
+  background: #0d2346;
+  color: #f2fbff;
+  box-shadow: 0 18px 42px #1534541a;
+  touch-action: pan-y;
+}
+
+.taxcussion-spotlight-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.82;
+  object-fit: cover;
+}
+
+.taxcussion-gallery-live {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.85rem;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid #ffffff52;
+  border-radius: 999px;
+  background: #061a31a8;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.taxcussion-gallery-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(0.6rem, 2vw, 1.35rem);
+  pointer-events: none;
+}
+
+.taxcussion-gallery-controls button {
+  display: grid;
+  width: clamp(38px, 4.3vw, 50px);
+  height: clamp(38px, 4.3vw, 50px);
+  place-items: center;
+  border: 1px solid #ffffffa0;
+  border-radius: 50%;
+  background: #0a2344b8;
+  color: white;
+  font-size: 1.25rem;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.taxcussion-gallery-controls button:hover {
+  transform: scale(1.06);
+  background: #0a2344e8;
+}
+
+.taxcussion-filmstrip {
+  position: relative;
+  display: flex;
+  gap: 0.48rem;
+  overflow-x: auto;
+  width: min(100%, 850px);
+  margin: 0.65rem auto 0;
+  padding: 0.35rem 0.1rem 0.65rem;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #79a6c8 #e7f3fa;
+  scrollbar-width: thin;
+}
+
+.taxcussion-filmstrip li {
+  flex: 0 0 clamp(57px, 7.3vw, 88px);
+  scroll-snap-align: center;
+}
+
+.taxcussion-filmstrip button {
+  display: block;
+  width: 100%;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.taxcussion-filmstrip button[aria-pressed='true'] {
+  border-color: #2486af;
+  background: #d7f7fa;
+  box-shadow: 0 0 0 2px #a5e8eb88;
+}
+
+.taxcussion-filmstrip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.52;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+@media (max-width: 730px) {
+  .taxcussion-hero-grid,
+  .taxcussion-about-layout,
+  .taxcussion-discussion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxcussion-about-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxcussion-about-heading > p {
+    white-space: normal;
+  }
+
+  .taxcussion-about-visual {
+    min-height: 330px;
+  }
+
+  .taxcussion-discussion-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .taxcussion-discussion-heading > p {
+    max-width: 50ch;
+  }
+
+  .taxcussion-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxcussion-topics li:nth-child(2) {
+    margin-top: 0;
+  }
+
+  .taxcussion-topics figure {
+    height: clamp(210px, 50vw, 340px);
+  }
+
+  .taxcussion-hero-mosaic {
+    margin-top: 0.35rem;
+  }
+
+  .taxcussion-hero-moment img {
+    aspect-ratio: 1.74;
+  }
+
+  .taxcussion-hero-moment:first-child img {
+    aspect-ratio: 1.82;
+  }
+}
+
+@media (max-width: 560px) {
+  .taxcussion-resource-list,
+  .taxcussion-media-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxcussion-resource-card {
+    grid-template-columns: minmax(85px, 0.62fr) minmax(0, 1.38fr);
+    grid-template-rows: auto;
+    align-items: center;
+  }
+
+  .taxcussion-resource-caption {
+    padding: 0.2rem 0;
+    border-top: 0;
+  }
+
+  .taxcussion-resource-title {
+    display: block;
+    margin-bottom: 0.16rem;
+    color: var(--resource-accent);
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .taxcussion-about-feature {
+    padding: 0.55rem;
+    border-radius: 20px;
+  }
+
+  .taxcussion-about-copy,
+  .taxcussion-about-visual {
+    border-radius: 15px;
+  }
+
+  .taxcussion-about-heading h2 {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+
+  .taxcussion-about-visual {
+    min-height: 280px;
+  }
+
+  .taxcussion-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .taxcussion-facts div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taxcussion-hero-spark {
+    animation: taxcussion-spark 6s ease-in-out infinite alternate;
+  }
+
+  .taxcussion-hero-bloom {
+    animation: taxcussion-spark 7s ease-in-out infinite alternate-reverse;
+  }
+
+  .taxcussion-resource-panel,
+  .taxcussion-spotlight-photo {
+    animation: taxcussion-reveal 230ms ease-out both;
+  }
+
+  .taxcussion-discussion::before,
+  .taxcussion-discussion::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes taxcussion-discussion-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes taxcussion-spark {
+  from {
+    transform: translateY(-3px) rotate(-7deg);
+  }
+  to {
+    transform: translateY(4px) rotate(7deg);
+  }
+}
+
+@keyframes taxcussion-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taxcussion-actions a,
+  .taxcussion-linkedin,
+  .taxcussion-about-orbit,
+  .taxcussion-about-flower,
+  .taxcussion-discussion::before,
+  .taxcussion-discussion::after,
+  .taxcussion-topics li,
+  .taxcussion-topics figure img,
+  .taxcussion-resource-card,
+  .taxcussion-resource-card img {
+    transition: none;
+  }
+
+  .taxcussion-about-orbit,
+  .taxcussion-about-flower {
+    animation: none;
+  }
+}

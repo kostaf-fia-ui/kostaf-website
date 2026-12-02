@@ -1,7 +1,40 @@
-import { BrowserRouter, Route, Routes, useParams } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router'
+import { KostafLayout } from '../components/layout/KostafLayout'
 import { SiteLayout } from '../components/layout/SiteLayout'
 import { pageGroups } from '../data/pages'
+import {
+  localProgramOverviews,
+  programsPath,
+  taxcussionPath,
+  taxcussionPressPath,
+  taxplorePath,
+} from '../data/programs'
+import { HomePage } from '../pages/HomePage'
+import { AboutPage } from '../pages/AboutPage'
 import { PagePlaceholder } from '../pages/PagePlaceholder'
+import { StudentCornerPage } from '../pages/StudentCornerPage'
+import { ProgramsPage } from '../pages/ProgramsPage'
+import { TaxcussionPage } from '../pages/TaxcussionPage'
+import { TaxcussionPressPage } from '../pages/TaxcussionPressPage'
+import { TaxplorePage } from '../pages/TaxplorePage'
+import { TaxSeminarPage } from '../pages/TaxSeminarPage'
+import { TaxSeminarPressPage } from '../pages/TaxSeminarPressPage'
+import { ProgramOverviewPage } from '../pages/ProgramOverviewPage'
+import { ProgramArtworkPage } from '../pages/ProgramArtworkPage'
+import { programPageArtwork } from '../data/programPageArtwork'
+import { studentCornerPath, studentResources } from '../data/studentCorner'
+import { taxcussionMediaSection } from '../data/taxcussion'
+
+const kostafPagePaths = new Set([
+  '/',
+  '/about-us-2026',
+  studentCornerPath,
+  programsPath,
+  taxcussionPath,
+  taxcussionPressPath,
+  taxplorePath,
+  ...localProgramOverviews.map(({ to }) => to),
+])
 
 function ArticleDetail() {
   const { slug } = useParams()
@@ -17,15 +50,69 @@ export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route element={<KostafLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="/about-us-2026" element={<AboutPage />} />
+          <Route path={studentCornerPath} element={<StudentCornerPage />} />
+          <Route path={programsPath} element={<ProgramsPage />} />
+          <Route path={taxcussionPath} element={<TaxcussionPage />} />
+          <Route path={taxcussionPressPath} element={<TaxcussionPressPage />} />
+          <Route path={taxplorePath} element={<TaxplorePage />} />
+          <Route path="/tax-seminar" element={<TaxSeminarPage />} />
+          <Route path="/press-release-tax-seminar" element={<TaxSeminarPressPage />} />
+          <Route path="/copy-of-press-release-taxcussion-2026" element={<Navigate replace to="/press-release-tax-seminar" />} />
+          <Route
+            path="/medpar-press-release"
+            element={
+              <Navigate
+                replace
+                to={`${taxcussionPath}#${taxcussionMediaSection}`}
+              />
+            }
+          />
+          {localProgramOverviews
+            .filter(({ to }) => to !== taxplorePath && to !== '/tax-seminar')
+            .map((program) => (
+              <Route
+                key={program.to}
+                path={program.to}
+                element={
+                  programPageArtwork[program.to] ? (
+                    <ProgramArtworkPage program={program} />
+                  ) : (
+                    <ProgramOverviewPage program={program} />
+                  )
+                }
+              />
+            ))}
+          {studentResources.map(({ id }) => (
+            <Route
+              key={id}
+              path={`/${id}`}
+              element={<Navigate replace to={`${studentCornerPath}#${id}`} />}
+            />
+          ))}
+          <Route
+            path="/com"
+            element={
+              <Navigate
+                replace
+                to={`${studentCornerPath}#competition-assistance`}
+              />
+            }
+          />
+        </Route>
         <Route element={<SiteLayout />}>
           {pageGroups.flatMap(({ pages }) =>
-            pages.map(({ path, title }) => (
-              <Route
-                key={path}
-                path={path}
-                element={<PagePlaceholder title={title} />}
-              />
-            )),
+            pages
+              .filter(({ path }) => !kostafPagePaths.has(path))
+              .map(({ path, title }) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={<PagePlaceholder title={title} />}
+                />
+              )),
           )}
           <Route path="/articles/:slug" element={<ArticleDetail />} />
           <Route
