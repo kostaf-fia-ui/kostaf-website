@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router'
 import { KostafLayout } from '../components/layout/KostafLayout'
 import { SiteLayout } from '../components/layout/SiteLayout'
@@ -20,12 +21,14 @@ import { TaxplorePage } from '../pages/TaxplorePage'
 import { TaxSeminarPage } from '../pages/TaxSeminarPage'
 import { TaxSeminarPressPage } from '../pages/TaxSeminarPressPage'
 import { TaxUpdatePage } from '../pages/TaxUpdatePage'
-import { PublicationSeriesPage } from '../pages/PublicationSeriesPage'
 import { ProgramOverviewPage } from '../pages/ProgramOverviewPage'
 import { ProgramArtworkPage } from '../pages/ProgramArtworkPage'
 import { programPageArtwork } from '../data/programPageArtwork'
 import { studentCornerPath, studentResources } from '../data/studentCorner'
 import { taxcussionMediaSection } from '../data/taxcussion'
+
+const PublicationSeriesPage = lazy(() => import('../pages/PublicationSeriesPage').then((module) => ({ default: module.PublicationSeriesPage })))
+const PublicationArticlePage = lazy(() => import('../pages/PublicationArticlePage').then((module) => ({ default: module.PublicationArticlePage })))
 
 const kostafPagePaths = new Set([
   '/',
@@ -54,6 +57,7 @@ function ArticleDetail() {
 export function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div className="home-wrap" role="status">Loading article…</div>}>
       <Routes>
         <Route element={<KostafLayout />}>
           <Route index element={<HomePage />} />
@@ -66,6 +70,8 @@ export function App() {
           <Route path="/tax-update" element={<TaxUpdatePage />} />
           <Route path="/fiscals-lab" element={<PublicationSeriesPage kind="fiscal" />} />
           <Route path="/rujak" element={<PublicationSeriesPage kind="rujak" />} />
+          <Route path="/fiscals-lab/:volume" element={<PublicationArticlePage kind="fiscal" />} />
+          <Route path="/rujak/:volume" element={<PublicationArticlePage kind="rujak" />} />
           <Route path="/tax-seminar" element={<TaxSeminarPage />} />
           <Route path="/press-release-tax-seminar" element={<TaxSeminarPressPage />} />
           <Route path="/copy-of-press-release-taxcussion-2026" element={<Navigate replace to="/press-release-tax-seminar" />} />
@@ -134,6 +140,7 @@ export function App() {
           />
         </Route>
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

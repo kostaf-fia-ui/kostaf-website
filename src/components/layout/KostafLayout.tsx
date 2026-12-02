@@ -85,7 +85,7 @@ function NavGroup({
 }) {
   const isCurrent = group.links.some(
     ({ to }) => to.split('#', 1)[0] === pathname,
-  ) || (group.name === 'Programs' && pathname === taxcussionPressPath)
+  ) || (group.name === 'Programs' && pathname === taxcussionPressPath) || (group.name === 'Tax Update' && (pathname.startsWith('/fiscals-lab/') || pathname.startsWith('/rujak/')))
   return (
     <details
       className={
@@ -284,7 +284,7 @@ export function KostafLayout() {
         </footer>
       ) : (
         <footer className="home-footer">
-          {!isTaxcussionPage && !isTaxploreEventPage && !['/tax-seminar', '/press-release-tax-seminar', '/tax-update', '/fiscals-lab', '/rujak'].includes(pathname.replace(/\/$/, '')) && (
+          {!isTaxcussionPage && !isTaxploreEventPage && !pathname.startsWith('/fiscals-lab') && !pathname.startsWith('/rujak') && !['/tax-seminar', '/press-release-tax-seminar', '/tax-update'].includes(pathname.replace(/\/$/, '')) && (
             <div className="home-follow">
               <div className="home-follow-inner" data-reveal>
                 <h2>Follow us on</h2>

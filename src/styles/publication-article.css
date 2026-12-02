@@ -1,0 +1,23 @@
+.pub-article { --accent: #d34e65; --wash: #fff0e1; color: #17335c; background: #fffdfa; }
+.pub-article-rujak { --accent: #7651a5; --wash: #eee8f3; }
+.pub-article-header { padding-block: 40px 70px; background: linear-gradient(125deg, var(--wash), #e6f4f5); border-bottom: 1px solid #c6dce5; }
+.pub-article-back { display: inline-block; padding-bottom: 6px; border-bottom: 1px solid currentColor; color: #1d5d82; font-weight: 750; }
+.pub-article-meta { display: flex; gap: 25px; margin-top: 64px; color: var(--accent); font-size: .82rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.pub-article-header h1 { max-width: 23ch; margin: 18px 0 22px; font-size: clamp(2.8rem, 4.5vw, 4.9rem); line-height: 1.07; letter-spacing: -.06em; }
+.pub-article-byline { max-width: 73ch; margin: 0; color: #4c667e; line-height: 1.6; }
+.pub-article-layout { display: grid; grid-template-columns: 190px minmax(0, 760px); justify-content: center; gap: clamp(45px, 6vw, 100px); padding-block: 70px; }
+.pub-article-rail { align-self: start; position: sticky; top: 110px; display: flex; flex-direction: column; gap: 11px; padding-top: 8px; border-top: 3px solid var(--accent); }
+.pub-article-rail span { color: #658097; font-size: .8rem; font-weight: 700; }
+.pub-article-rail strong { font-size: 1.7rem; letter-spacing: -.04em; }
+.pub-article-rail a { margin-top: 14px; color: #1d5d82; font-size: .85rem; font-weight: 750; }
+.pub-article-body { min-width: 0; font-size: clamp(1.04rem, 1.3vw, 1.2rem); line-height: 1.82; }
+.pub-article-body p { margin: 0 0 1.5em; }
+.pub-article-body h2 { margin: 2.5em 0 .7em; font-size: 1.4rem; }
+.pub-article-note { padding: 15px 19px; border-left: 3px solid var(--accent); background: var(--wash); color: #526b7c; font-size: .9rem; line-height: 1.5; }
+.pub-article-next { display: flex; justify-content: space-between; gap: 20px; padding-block: 25px 70px; border-top: 1px solid #c6dce5; }
+.pub-article-next a { display: flex; flex-direction: column; gap: 6px; max-width: 45%; color: #17335c; }
+.pub-article-next a:last-child { text-align: right; }
+.pub-article-next small { color: #688297; }
+.pub-article-next strong { font-size: 1.15rem; }
+.pub-article-missing { min-height: 50vh; padding-block: 80px; }
+@media (max-width: 700px) { .pub-article-header { padding-bottom: 50px; } .pub-article-meta { margin-top: 46px; } .pub-article-layout { display: block; padding-block: 45px; } .pub-article-rail { position: static; margin-bottom: 36px; } }
