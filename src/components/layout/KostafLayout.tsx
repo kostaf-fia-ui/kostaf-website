@@ -70,7 +70,7 @@ const navigationGroups = [
   { name: 'Programs', links: programMenu },
   {
     name: 'Tax Update',
-    links: publications.map(({ name, to }) => ({ name, to })),
+    links: [{ name: 'All', to: '/tax-update' }, ...publications.map(({ name, to }) => ({ name, to }))],
   },
 ]
 

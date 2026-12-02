@@ -242,6 +242,7 @@ export function HomePage() {
           <div className="home-section-heading">
             <h2 id="tax-title">Tax Update</h2>
             <p>Explore KOSTAF’s publications and tax content.</p>
+            <Link to="/tax-update" className="home-tax-all-link">View all Tax Updates →</Link>
           </div>
           <div className="home-tax-grid">
             {publications.map((item) => (

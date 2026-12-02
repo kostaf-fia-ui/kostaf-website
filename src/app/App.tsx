@@ -19,6 +19,7 @@ import { TaxcussionPressPage } from '../pages/TaxcussionPressPage'
 import { TaxplorePage } from '../pages/TaxplorePage'
 import { TaxSeminarPage } from '../pages/TaxSeminarPage'
 import { TaxSeminarPressPage } from '../pages/TaxSeminarPressPage'
+import { TaxUpdatePage } from '../pages/TaxUpdatePage'
 import { ProgramOverviewPage } from '../pages/ProgramOverviewPage'
 import { ProgramArtworkPage } from '../pages/ProgramArtworkPage'
 import { programPageArtwork } from '../data/programPageArtwork'
@@ -33,6 +34,7 @@ const kostafPagePaths = new Set([
   taxcussionPath,
   taxcussionPressPath,
   taxplorePath,
+  '/tax-update',
   ...localProgramOverviews.map(({ to }) => to),
 ])
 
@@ -58,6 +60,7 @@ export function App() {
           <Route path={taxcussionPath} element={<TaxcussionPage />} />
           <Route path={taxcussionPressPath} element={<TaxcussionPressPage />} />
           <Route path={taxplorePath} element={<TaxplorePage />} />
+          <Route path="/tax-update" element={<TaxUpdatePage />} />
           <Route path="/tax-seminar" element={<TaxSeminarPage />} />
           <Route path="/press-release-tax-seminar" element={<TaxSeminarPressPage />} />
           <Route path="/copy-of-press-release-taxcussion-2026" element={<Navigate replace to="/press-release-tax-seminar" />} />

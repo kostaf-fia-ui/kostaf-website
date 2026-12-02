@@ -34,6 +34,7 @@ export const pageGroups = [
   {
     label: 'Tax Update',
     pages: [
+      { path: '/tax-update', title: 'All' },
       {
         path: '/fiscals-lab',
         title: 'Fiscal’s Lab',
