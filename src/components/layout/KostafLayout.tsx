@@ -284,7 +284,7 @@ export function KostafLayout() {
         </footer>
       ) : (
         <footer className="home-footer">
-          {!isTaxcussionPage && !isTaxploreEventPage && !['/tax-seminar', '/press-release-tax-seminar'].includes(pathname.replace(/\/$/, '')) && (
+          {!isTaxcussionPage && !isTaxploreEventPage && !['/tax-seminar', '/press-release-tax-seminar', '/tax-update'].includes(pathname.replace(/\/$/, '')) && (
             <div className="home-follow">
               <div className="home-follow-inner" data-reveal>
                 <h2>Follow us on</h2>

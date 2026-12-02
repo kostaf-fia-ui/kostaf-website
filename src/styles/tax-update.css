@@ -40,3 +40,32 @@
 @media (max-width: 800px) { .tax-update-hero-inner { grid-template-columns: 1fr; padding-block: 50px 70px; } .tax-update-hero-art { min-height: 310px; max-width: 500px; width: 100%; margin: auto; } .tax-update-art-main { max-width: 250px; } .tax-update-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .tax-update-hero h1 { font-size: clamp(3.6rem, 17vw, 5.5rem); } .tax-update-series-heading { display: block; } .tax-update-series-heading p { margin-top: 15px; } .tax-update-card { min-height: 210px; grid-template-columns: 38% 1fr; } .tax-update-card-image { padding: 8px; } .tax-update-card-copy { padding: 18px; } .tax-update-card h3 { margin-top: 10px; } .tax-update-card p { font-size: .83rem; } .tax-update-marquee { gap: 12px; } .tax-update-marquee span:last-child, .tax-update-marquee b:last-of-type { display: none; } }
 @media (prefers-reduced-motion: reduce) { .tax-update-art-flower { animation: none; } .tax-update-card, .tax-update-card-image img { transition: none; } }
+
+.tax-update-hero { background: linear-gradient(125deg, #102b5c 0%, #174d85 52%, #2383a0 100%); }
+.tax-update-hero::before { background: linear-gradient(140deg, transparent 0 36%, #a8eeeb1a 36% 38%, transparent 38% 52%, #ffffff0d 52% 54%, transparent 54%); mask-image: none; }
+.tax-update-hero-inner { min-height: 540px; }
+.tax-update-hero-art { min-height: 390px; padding: 20px; }
+.tax-update-art-main { width: 100%; max-width: 525px; height: 370px; object-fit: cover; object-position: center 38%; border: 8px solid #e6f7fa; border-radius: 24px; transform: none; box-shadow: 0 30px 65px #07143f80; }
+.tax-update-art-flower { width: 88px; left: -5px; top: 2px; }
+.tax-update-series { background: linear-gradient(180deg, #f8fcff, #eaf4fb); }
+.tax-update-series-heading { align-items: center; margin-bottom: 34px; }
+.tax-update-series h2 { max-width: none; font-size: clamp(2.4rem, 4.2vw, 4rem); white-space: nowrap; }
+.tax-update-series-heading p { margin: 0; }
+.tax-update-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
+.tax-update-card { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 9px; border: 1px solid #cbdfee; border-radius: 24px; background: #fff; }
+.tax-update-card::before, .tax-update-card::after { position: absolute; width: 40px; height: 40px; pointer-events: none; content: ''; }
+.tax-update-card::before { top: -2px; left: -2px; border-top: 3px solid #3d91c9; border-left: 3px solid #3d91c9; border-radius: 24px 0 0; }
+.tax-update-card::after { right: -2px; bottom: -2px; border-right: 3px solid #3d91c9; border-bottom: 3px solid #3d91c9; border-radius: 0 0 24px; }
+.tax-update-card-2::before, .tax-update-card-2::after { border-color: #7964c1; }
+.tax-update-card-3::before, .tax-update-card-3::after { border-color: #269eaa; }
+.tax-update-card-4::before, .tax-update-card-4::after { border-color: #477bd6; }
+.tax-update-card-image, .tax-update-card-2 .tax-update-card-image, .tax-update-card-3 .tax-update-card-image, .tax-update-card-4 .tax-update-card-image { display: block; padding: 0; background: transparent; }
+.tax-update-card-image img { width: 100%; max-width: none; border-radius: 17px; }
+.tax-update-card-copy { flex: 1; padding: 15px 10px 9px; }
+.tax-update-card-number { display: none; }
+.tax-update-card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.tax-update-card p { font-size: .82rem; }
+.tax-update-card-action { padding-top: 16px; }
+@media (max-width: 1000px) { .tax-update-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tax-update-series h2 { white-space: normal; } }
+@media (max-width: 800px) { .tax-update-hero-inner { grid-template-columns: 1fr; } .tax-update-hero-art { min-height: 0; } .tax-update-art-main { height: 320px; } }
+@media (max-width: 520px) { .tax-update-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .tax-update-card { display: flex; padding: 5px; border-radius: 16px; } .tax-update-card-image img { border-radius: 12px; } .tax-update-card-copy { padding: 12px 7px 7px; } .tax-update-card h3 { font-size: .9rem; } .tax-update-card p { display: none; } .tax-update-card-action { font-size: .75rem; } .tax-update-hero-art { padding: 10px; } .tax-update-art-main { height: 260px; } }

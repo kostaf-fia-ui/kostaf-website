@@ -15,21 +15,16 @@ export function TaxUpdatePage() {
       <section className="tax-update-hero" aria-labelledby="tax-update-title">
         <div className="home-wrap tax-update-hero-inner">
           <div className="tax-update-hero-copy">
-            <span className="tax-update-overline">KOSTAF FIA UI / Publication desk</span>
             <h1 id="tax-update-title">Tax <em>Update.</em></h1>
             <p>Ide, angka, dan isu perpajakan dari sudut pandang yang berbeda. Pilih seri yang ingin kamu jelajahi.</p>
             <a href="#tax-update-series" className="tax-update-jump">Jelajahi serinya <span aria-hidden="true">↓</span></a>
           </div>
           <div className="tax-update-hero-art" aria-hidden="true">
-            <div className="tax-update-orbit" />
-            <img className="tax-update-art-main" src={`${assets}/fiscals.webp`} alt="" />
-            <img className="tax-update-art-small" src={`${assets}/rujak.webp`} alt="" />
+            <img className="tax-update-art-main" src="/assets/programs/tax-seminar/gallery-02.jpg" alt="" />
             <img className="tax-update-art-flower" src={`${assets}/flower.png`} alt="" />
           </div>
         </div>
       </section>
-
-      <div className="tax-update-marquee" aria-hidden="true"><span>READ</span><b>✳</b><span>THINK</span><b>✳</b><span>DISCUSS</span><b>✳</b><span>EXPLORE</span></div>
 
       <section id="tax-update-series" className="tax-update-series" aria-labelledby="tax-update-series-title">
         <div className="home-wrap">
