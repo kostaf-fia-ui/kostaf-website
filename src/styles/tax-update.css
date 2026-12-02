@@ -69,3 +69,64 @@
 @media (max-width: 1000px) { .tax-update-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tax-update-series h2 { white-space: normal; } }
 @media (max-width: 800px) { .tax-update-hero-inner { grid-template-columns: 1fr; } .tax-update-hero-art { min-height: 0; } .tax-update-art-main { height: 320px; } }
 @media (max-width: 520px) { .tax-update-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .tax-update-card { display: flex; padding: 5px; border-radius: 16px; } .tax-update-card-image img { border-radius: 12px; } .tax-update-card-copy { padding: 12px 7px 7px; } .tax-update-card h3 { font-size: .9rem; } .tax-update-card p { display: none; } .tax-update-card-action { font-size: .75rem; } .tax-update-hero-art { padding: 10px; } .tax-update-art-main { height: 260px; } }
+
+.tax-update-hero {
+  isolation: isolate;
+  background: linear-gradient(115deg, #10245a 0%, #144989 50%, #1887a4 100%);
+}
+.tax-update-hero::before {
+  z-index: -1;
+  background:
+    linear-gradient(155deg, transparent 15%, #76dcff22 15.15%, transparent 15.5%, transparent 26%, #76dcff20 26.15%, transparent 26.5%),
+    linear-gradient(25deg, transparent 62%, #c0f7ef18 62.15%, transparent 62.5%, transparent 75%, #c0f7ef18 75.15%, transparent 75.5%),
+    linear-gradient(120deg, transparent 0 61%, #2dddc52b 61% 69%, transparent 69%),
+    linear-gradient(140deg, transparent 0 77%, #8aa4ff24 77% 87%, transparent 87%);
+}
+.tax-update-hero::after {
+  position: absolute;
+  left: -1.5vw;
+  bottom: -4.5vw;
+  z-index: -1;
+  content: 'KOSTAF';
+  color: #fff;
+  opacity: .055;
+  font-size: clamp(9rem, 24vw, 27rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.09em;
+  pointer-events: none;
+}
+.tax-update-hero-inner { min-height: 590px; }
+.tax-update-hero-art { transform: rotate(2deg); }
+.tax-update-photo-note {
+  position: absolute;
+  right: 4%;
+  bottom: -5px;
+  padding: 10px 17px;
+  background: #e7fbff;
+  color: #143b6b;
+  border-radius: 999px;
+  box-shadow: 0 8px 25px #07143f44;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.tax-update-photo-note span { color: #179cc2; margin-inline: 5px; }
+.tax-update-hero-flower {
+  position: absolute;
+  width: clamp(130px, 15vw, 240px);
+  right: -5%;
+  bottom: -23%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  .tax-update-hero-inner { min-height: 0; }
+  .tax-update-hero-art { transform: rotate(1deg); }
+  .tax-update-hero-flower { width: 135px; bottom: -65px; }
+}
+@media (max-width: 520px) {
+  .tax-update-photo-note { right: 0; bottom: -11px; font-size: .59rem; }
+  .tax-update-hero-flower { width: 100px; bottom: -42px; }
+}
