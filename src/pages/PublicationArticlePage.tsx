@@ -14,12 +14,12 @@ export function PublicationArticlePage({ kind }: { kind: SeriesKind }) {
 
   return <article className={`pub-article pub-article-${kind}`}>
     <header className="pub-article-header">
+      {(article.headerImage || article.image) && <img className="pub-article-header-image" src={article.headerImage || article.image} alt="" aria-hidden="true" />}
       <div className="home-wrap">
         <Link className="pub-article-back" to={base}>← {series}</Link>
         <div className="pub-article-meta"><span>VOL. {article.volume}</span><span>{article.date}</span></div>
         <h1>{article.title}</h1>
         <p className="pub-article-byline">By {article.authors}</p>
-        {(article.headerImage || article.image) && <img className="pub-article-header-image" src={article.headerImage || article.image} alt="" aria-hidden="true" />}
       </div>
     </header>
     <div className="home-wrap pub-article-layout">
