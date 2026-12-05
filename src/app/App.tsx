@@ -30,6 +30,7 @@ import { taxcussionMediaSection } from '../data/taxcussion'
 
 const PublicationSeriesPage = lazy(() => import('../pages/PublicationSeriesPage').then((module) => ({ default: module.PublicationSeriesPage })))
 const PublicationArticlePage = lazy(() => import('../pages/PublicationArticlePage').then((module) => ({ default: module.PublicationArticlePage })))
+const AdminPage = lazy(() => import('../pages/AdminPage').then((module) => ({ default: module.AdminPage })))
 
 const kostafPagePaths = new Set([
   '/',
@@ -61,6 +62,7 @@ export function App() {
     <BrowserRouter>
       <Suspense fallback={<div className="home-wrap" role="status">Loading article…</div>}>
       <Routes>
+        <Route path="/admin" element={<AdminPage />} />
         <Route element={<KostafLayout />}>
           <Route index element={<HomePage />} />
           <Route path="/about-us-2026" element={<AboutPage />} />

@@ -1,0 +1,20 @@
+{
+  "status": "2026 recruitment has ended",
+  "intro": "Curious minds. New perspectives. A place to grow together.",
+  "bookletUrl": "https://canva.link/o55sli1tzhazyrs",
+  "timelineIntro": "Six steps from application to your first day with KOSTAF.",
+  "stages": [
+    { "title": "Open registration", "date": "10–16 April 2026" },
+    { "title": "Interview session", "date": "11–17 April 2026" },
+    { "title": "Fiscussion", "date": "14 April 2026" },
+    { "title": "Leaderless group discussion", "date": "18 April 2026" },
+    { "title": "Announcement", "date": "22 April 2026" },
+    { "title": "Welcoming staff", "date": "25 April 2026" }
+  ],
+  "resourcesIntro": "Explore the original recruitment materials. The 2026 selection has ended, but its resources remain here for reference.",
+  "resources": [
+    { "title": "Terms & Conditions", "description": "Requirements and selection details", "image": "terms.png", "url": "https://drive.google.com/drive/folders/1MdZfg3IqJaJqihfndZRXxPI1R07GrVFW?usp=sharing", "action": "Read the terms" },
+    { "title": "Recruitment Form", "description": "Application document for the 2026 intake", "image": "form.png", "url": "https://docs.google.com/document/d/1Y_TYVm67KI1ICqzPfckmLwbChli9FTmg/edit?usp=sharing&ouid=105037079750114874519&rtpof=true&sd=true", "action": "View the form" },
+    { "title": "Submission Form", "description": "The original submission form", "image": "submission.png", "url": "https://docs.google.com/forms/d/e/1FAIpQLScinUEsoSCpGPQpqLvahRf3gLInmNnxP2K8JQNC-IrKHDYP3A/viewform", "action": "View submission" }
+  ]
+}
