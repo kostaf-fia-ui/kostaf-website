@@ -68,8 +68,7 @@ export function StudentCornerPage() {
             <div className="student-corner-folder-content">
               <h2 id={`${id}-title`}>{name}</h2>
               <p>{intro}</p>
-              {id === 'knowledge-vault' && <blockquote className="student-vault-quote">“{studentCornerContent.quote}” <cite>— {studentCornerContent.quoteAuthor}</cite></blockquote>}
-              {id === 'tax-luthor' && <a className="student-youtube-preview" href={`https://www.youtube.com/watch?v=${studentCornerContent.youtubeVideoId}`} target="_blank" rel="noopener noreferrer"><img src={`https://i.ytimg.com/vi/${studentCornerContent.youtubeVideoId}/hqdefault.jpg`} alt="KOSTAF FIA UI YouTube video preview" loading="lazy" /><span>▶ Watch a KOSTAF video</span></a>}
+              {id === 'knowledge-vault' && <blockquote className="student-vault-quote">"{studentCornerContent.quote}" <cite>— {studentCornerContent.quoteAuthor}</cite></blockquote>}
               <ul>
                 {links.map(({ title, label, url }) => {
                   const external = url.startsWith('https://')
@@ -96,9 +95,7 @@ export function StudentCornerPage() {
                 })}
               </ul>
             </div>
-            <div className="student-corner-photo">
-              <img src={`${assets}/${photo}`} alt={photoAlt} loading="lazy" />
-            </div>
+            {id === 'tax-luthor' ? <a className="student-youtube-feature" href={`https://www.youtube.com/watch?v=${studentCornerContent.youtubeVideoId}`} target="_blank" rel="noopener noreferrer" aria-label="Watch a KOSTAF video on YouTube"><img src="/assets/student-corner/kostaf-youtube-preview.jpg" alt="KOSTAF FIA UI video thumbnail" loading="lazy" /><span className="student-youtube-play" aria-hidden="true">▶</span><span className="student-youtube-caption"><strong>ON KOSTAF YOUTUBE</strong><span>Watch a KOSTAF video <span aria-hidden="true">↗</span></span></span></a> : <div className="student-corner-photo"><img src={`${assets}/${photo}`} alt={photoAlt} loading="lazy" /></div>}
           </section>
         ))}
       </div>

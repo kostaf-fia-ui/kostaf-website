@@ -88,9 +88,9 @@
     },
     {
       "name": "Tax Luthor", "id": "tax-luthor", "icon": "brief",
-      "description": "Explore KOSTAF’s tax learning initiative.",
+      "description": "Explore KOSTAF's tax learning initiative.",
       "intro": "Browse the Tax Luthor archives by academic year and revisit past editions at your own pace.",
-      "photo": "student-taxcussion.jpg", "photoAlt": "A speaker at KOSTAF’s Taxcussion 2026 discussion",
+      "photo": "student-taxcussion.jpg", "photoAlt": "A speaker at KOSTAF's Taxcussion 2026 discussion",
       "links": [
         { "title": "YouTube Training & Coaching", "label": "Watch on YouTube", "url": "https://youtube.com/@trainingandcoaching2025?si=JSXrFhZgogbnrMby" },
         { "title": "Tax Luthor Compilation", "label": "Read the compilation", "url": "https://bit.ly/TaxLuthorCompilation" },

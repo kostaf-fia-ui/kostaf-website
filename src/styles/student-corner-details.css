@@ -20,3 +20,52 @@
 .student-program-esel .student-program-blocks article:nth-child(3){transform:none}
 .student-program-esel .student-secret{margin-top:6rem}
 @media(max-width:850px){.student-program::before{height:420px}.student-program-esel .student-program-blocks article:nth-child(1),.student-program-esel .student-program-blocks article:nth-child(2){transform:none}.student-program-esel .student-secret{margin-top:4rem}}
+
+/* Tax Luthor: the playable image is the feature, not a small preview beside another event photo. */
+.student-corner-tax-luthor{background:linear-gradient(130deg,#e2f0ff,#eef8ff 58%,#dbeeff)}
+.student-youtube-feature{position:relative;display:block;order:-1;overflow:hidden;aspect-ratio:1.12;border:8px solid #fff;border-radius:18px;background:#0e2a57;box-shadow:0 22px 45px #12396935;transition:transform .25s ease,box-shadow .25s ease}
+.student-youtube-feature:hover{transform:translateY(-6px);box-shadow:0 30px 55px #12396948}
+.student-youtube-feature>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.student-youtube-feature::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#081b44dc);pointer-events:none}
+.student-youtube-play{position:absolute;z-index:2;top:50%;left:50%;display:grid;place-items:center;width:88px;height:88px;border:2px solid #fff;border-radius:50%;background:#e6275c;color:#fff;font-size:1.9rem;box-shadow:0 0 0 12px #ffffff33,0 16px 35px #0b235970;transform:translate(-50%,-50%);transition:transform .25s ease,background .25s ease}
+.student-youtube-feature:hover .student-youtube-play{background:#ce184b;transform:translate(-50%,-50%) scale(1.1)}
+.student-youtube-caption{position:absolute;z-index:2;right:1.5rem;bottom:1.4rem;left:1.5rem;display:grid;gap:.35rem;color:#fff}
+.student-youtube-caption strong{color:#92e9ef;font-size:.77rem;letter-spacing:.16em}
+.student-youtube-caption>span{display:flex;justify-content:space-between;gap:1rem;font-size:clamp(1.4rem,2.5vw,2.3rem);font-weight:750;letter-spacing:-.05em}
+.student-corner-tax-luthor .student-corner-folder-content li:first-child a{border-color:#285e99;background:#194b84;color:#fff}
+.student-corner-tax-luthor .student-corner-folder-content li:first-child strong,.student-corner-tax-luthor .student-corner-folder-content li:first-child small{color:#fff}
+.student-corner-tax-luthor .student-corner-folder-content li:first-child .student-corner-link-arrow{background:#fff;color:#194b84}
+
+/* The locked material opens a branded invitation. */
+.student-program .student-secret{position:relative;isolation:isolate;width:min(100%,760px);min-height:150px;overflow:hidden;margin-top:5rem;border:2px solid #7ccad7;border-radius:22px;background:linear-gradient(110deg,#123c78,#236f9b 72%,#43aaa4);color:white;box-shadow:0 20px 0 #1c6b9825,0 30px 45px #16477230;transition:transform .25s ease,box-shadow .25s ease}
+.student-program-esel .student-secret{border-color:#a793d3;background:linear-gradient(110deg,#332d78,#665cae 70%,#b86eaa);box-shadow:0 20px 0 #665cae25,0 30px 45px #372c7730}
+.student-program .student-secret::after{content:"";position:absolute;z-index:-1;right:-4rem;top:-6rem;width:20rem;height:20rem;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 42px #ffffff0c,0 0 0 84px #ffffff0a}
+.student-program .student-secret:hover{transform:translateY(-5px);box-shadow:0 24px 0 #1c6b9825,0 38px 50px #16477239}
+.student-secret-icon{width:92px;height:92px;flex:none;border:1px solid #ffffff77;border-radius:18px;background:#ffffff21;transform:rotate(-5deg)}
+.student-secret-icon svg{width:70px;height:70px}
+.student-secret strong{color:#fff;font-size:clamp(1.15rem,2vw,1.65rem)}
+.student-secret small{color:#d8effa;font-size:.9rem}
+.student-secret>b{color:#fff}
+.student-secret-overlay{padding:1.2rem;background:#071947d1}
+.student-secret-dialog{display:grid;grid-template-columns:.78fr 1.22fr;width:min(100%,840px);overflow:hidden;padding:0;border:1px solid #b3e4ee;border-radius:24px;background:#f9fdff}
+.student-secret-dialog-art{position:relative;display:grid;place-items:center;min-height:400px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#2387b8,#102e71 70%)}
+.student-secret-dialog-esel .student-secret-dialog-art{background:radial-gradient(circle at 30% 30%,#aa73ba,#393180 70%)}
+.student-secret-dialog-art::before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff88;border-radius:50%;box-shadow:0 0 0 38px #ffffff18,0 0 0 76px #ffffff12}
+.student-secret-dialog-art>svg{position:relative;z-index:2;width:180px;height:180px;filter:drop-shadow(0 20px 22px #00133c70)}
+.student-secret-dialog-art img{position:absolute;right:-55px;bottom:-55px;width:190px;transform:rotate(-24deg)}
+.student-secret-dialog-copy{align-self:center;padding:3rem clamp(1.5rem,4vw,3.4rem)}
+.student-secret-dialog-copy>span{color:#287b9c;font-size:.72rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.student-secret-dialog h3{margin:.9rem 0 1rem;font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.05;font-weight:750}
+.student-secret-dialog p{color:#48647d;font-size:1.05rem;line-height:1.6}
+.student-secret-dialog .student-detail-link{background:#194b84;color:#fff}
+.student-dialog-close{z-index:4;background:#fff;color:#143d73;box-shadow:0 3px 12px #09265625}
+
+/* Closing invitations keep the same KOSTAF motifs as the rest of Student Corner. */
+.student-program-closing{position:relative;isolation:isolate;overflow:hidden;min-height:320px;border:1px solid #7ec6d8;background:linear-gradient(115deg,#133d77,#1c6b91 72%,#287f95)}
+.student-program-esel .student-program-closing{border-color:#aa94cf;background:linear-gradient(115deg,#39317f,#6259a5 72%,#a56eaa)}
+.student-program-closing::before{content:"";position:absolute;z-index:-1;right:-8rem;top:-9rem;width:36rem;height:36rem;border:1px solid #ffffff42;border-radius:50%;box-shadow:0 0 0 55px #ffffff0c,0 0 0 110px #ffffff0a}
+.student-program-closing::after{content:"";position:absolute;z-index:-1;right:10%;bottom:-110px;width:240px;height:245px;background:url('/assets/home/flower.png') center/contain no-repeat;opacity:.5;transform:rotate(20deg)}
+.student-program-closing h3{max-width:17ch;font-weight:750;line-height:1.08}
+.student-program-closing p{max-width:55ch}
+.student-program-closing .student-detail-link{border-color:#fff;background:#fff;color:#164a79;font-size:1rem}
+@media(max-width:680px){.student-youtube-feature{order:0;aspect-ratio:16/11}.student-youtube-play{width:66px;height:66px}.student-secret-dialog{grid-template-columns:1fr}.student-secret-dialog-art{min-height:180px}.student-secret-dialog-art>svg{width:115px;height:115px}.student-secret-dialog-copy{padding:2rem}.student-secret-dialog-art img{width:110px;right:-25px;bottom:-35px}.student-program-closing::after{right:-60px;opacity:.28}}
