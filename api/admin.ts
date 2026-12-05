@@ -5,10 +5,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 
 type Request = IncomingMessage & { body?: unknown }
 type Response = ServerResponse
-type Key = 'recruitment' | 'publications'
+type Key = 'recruitment' | 'publications' | 'studentCorner' | 'taxplore'
 const paths: Record<Key, string> = {
   recruitment: 'src/data/recruitmentContent.json',
   publications: 'src/data/publicationArticles.json',
+  studentCorner: 'src/data/studentCornerContent.json',
+  taxplore: 'src/data/taxploreContent.json',
 }
 const failures = new Map<string, { count: number; until: number }>()
 
@@ -59,7 +61,10 @@ async function body(req: Request) {
   }
   return JSON.parse(raw || '{}') as Record<string, unknown>
 }
-function keyOf(value: unknown): Key | null { return value === 'recruitment' || value === 'publications' ? value : null }
+function keyOf(value: unknown): Key | null { return value === 'recruitment' || value === 'publications' || value === 'studentCorner' || value === 'taxplore' ? value : null }
+function string(value: unknown, max = 1500) { return typeof value === 'string' && value.length <= max }
+function asset(value: unknown) { return string(value, 250) && /^\/assets\/[\w/.-]+\.(?:png|jpe?g|webp|svg)$/i.test(value as string) && !(value as string).includes('..') }
+function localRoute(value: unknown) { return string(value, 120) && /^\/[a-z0-9/-]+$/i.test(value as string) }
 
 async function getDocument(key: Key) {
   if (process.env.CMS_LOCAL_MODE === 'true' && process.env.NODE_ENV === 'development') {
@@ -91,6 +96,31 @@ async function saveDocument(key: Key, value: unknown, sha: string) {
 
 function validDocument(key: Key, value: unknown): boolean {
   if (!value || typeof value !== 'object') return false
+  if (key === 'studentCorner') {
+    const v = value as Record<string, unknown>
+    const ids = ['knowledge-vault', 'tax-luthor', 'competition-assistance']
+    return string(v.heroDescription) && asset(v.heroImage) && string(v.heroImageAlt, 250) && string(v.heroCaption, 250) && Array.isArray(v.resources) && v.resources.length === 3 && v.resources.every((item: unknown, index: number) => {
+      if (!item || typeof item !== 'object') return false
+      const r = item as Record<string, unknown>
+      return r.id === ids[index] && ['name', 'description', 'intro', 'photoAlt'].every((field) => string(r[field])) && string(r.photo, 200) && /^[\w.-]+\.(?:png|jpe?g|webp)$/i.test(r.photo as string) && Array.isArray(r.links) && r.links.length <= 12 && r.links.every((link: unknown) => {
+        if (!link || typeof link !== 'object') return false
+        const l = link as Record<string, unknown>
+        return string(l.title, 250) && string(l.label, 250) && (safeUrl(l.url) || l.url === '#knowledge-vault')
+      })
+    })
+  }
+  if (key === 'taxplore') {
+    const v = value as Record<string, unknown>
+    return ['title', 'category', 'description'].every((field) => string(v[field])) && ['headerLogo', 'logo', 'welcomePoster', 'mainPoster', 'contactPoster'].every((field) => asset(v[field])) && Array.isArray(v.competitions) && v.competitions.length === 3 && v.competitions.every((item: unknown) => {
+      if (!item || typeof item !== 'object') return false
+      const c = item as Record<string, unknown>
+      return string(c.name, 150) && asset(c.image) && localRoute(c.to) && string(c.className, 100)
+    }) && Array.isArray(v.events) && v.events.length === 2 && v.events.every((item: unknown) => {
+      if (!item || typeof item !== 'object') return false
+      const e = item as Record<string, unknown>
+      return string(e.name, 150) && asset(e.image) && localRoute(e.to)
+    })
+  }
   if (key === 'recruitment') {
     const v = value as Record<string, unknown>
     return ['status', 'intro', 'timelineIntro', 'resourcesIntro'].every((name) => typeof v[name] === 'string' && (v[name] as string).length < 1500) && safeUrl(v.bookletUrl) && Array.isArray(v.stages) && v.stages.length <= 12 && v.stages.every((step: unknown) => step && typeof step === 'object' && typeof (step as Record<string, unknown>).title === 'string' && typeof (step as Record<string, unknown>).date === 'string') && Array.isArray(v.resources) && v.resources.length <= 12 && v.resources.every((resource: unknown) => resource && typeof resource === 'object' && ['title', 'description', 'image', 'url', 'action'].every((name) => typeof (resource as Record<string, unknown>)[name] === 'string') && safeUrl((resource as Record<string, unknown>).url))

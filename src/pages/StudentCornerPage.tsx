@@ -1,5 +1,5 @@
 import { assets } from '../data/home'
-import { studentResources } from '../data/studentCorner'
+import { studentCornerContent, studentResources } from '../data/studentCorner'
 import '../styles/student-corner.css'
 
 export function StudentCornerPage() {
@@ -21,21 +21,18 @@ export function StudentCornerPage() {
                 height="332"
               />
             </h1>
-            <p>
-              Class notes, tax reads, and competition prep for Fiscal
-              Administration students.
-            </p>
+            <p>{studentCornerContent.heroDescription}</p>
           </div>
           <div className="student-corner-collage">
             <figure>
               <img
-                src="/assets/student-corner/kostaf-team-2025.jpg"
-                alt="Group portrait of KOSTAF FIA UI students"
+                src={studentCornerContent.heroImage}
+                alt={studentCornerContent.heroImageAlt}
                 width="1440"
                 height="959"
                 fetchPriority="high"
               />
-              <figcaption>KOSTAF FIA UI · 2025</figcaption>
+              <figcaption>{studentCornerContent.heroCaption}</figcaption>
             </figure>
             <img
               className="student-corner-sticker"

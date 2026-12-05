@@ -1,0 +1,19 @@
+{
+  "title": "Taxplore UI 2026",
+  "category": "Competitions & Festivals",
+  "description": "A national taxation event with academic competitions, a pre-event workshop, and a national seminar.",
+  "headerLogo": "/assets/home/taxplore.webp",
+  "logo": "/assets/programs/taxplore/logo.webp",
+  "welcomePoster": "/assets/programs/taxplore/welcome.webp",
+  "mainPoster": "/assets/programs/taxplore/main.webp",
+  "contactPoster": "/assets/programs/taxplore/contact.webp",
+  "competitions": [
+    { "name": "Accountax", "image": "/assets/programs/taxplore/accountax.svg", "to": "/accountax", "className": "taxplore-art-accountax" },
+    { "name": "Tax Essay Competition", "image": "/assets/programs/taxplore/tec.svg", "to": "/tax-essay-competition", "className": "taxplore-art-tec" },
+    { "name": "Taxtion", "image": "/assets/programs/taxplore/taxtion.svg", "to": "/taxtion", "className": "taxplore-art-taxtion" }
+  ],
+  "events": [
+    { "name": "Pre-event workshop", "image": "/assets/programs/taxplore/workshop-button.webp", "to": "/copy-of-taxtion" },
+    { "name": "National seminar", "image": "/assets/programs/taxplore/seminar-button.webp", "to": "/seminar-nasional-taxplore" }
+  ]
+}
