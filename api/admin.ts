@@ -99,7 +99,15 @@ function validDocument(key: Key, value: unknown): boolean {
   if (key === 'studentCorner') {
     const v = value as Record<string, unknown>
     const ids = ['knowledge-vault', 'tax-luthor', 'competition-assistance']
-    return string(v.heroDescription) && asset(v.heroImage) && string(v.heroImageAlt, 250) && string(v.heroCaption, 250) && Array.isArray(v.resources) && v.resources.length === 3 && v.resources.every((item: unknown, index: number) => {
+    const competition = v.competition as Record<string, unknown> | undefined
+    const calendar = competition?.calendar as Record<string, unknown> | undefined
+    const funding = competition?.funding as Record<string, unknown> | undefined
+    const validProgram = (value: unknown) => {
+      if (!value || typeof value !== 'object') return false
+      const p = value as Record<string, unknown>
+      return ['tagline', 'about', 'secretTitle', 'secretMessage', 'closingTitle', 'closingText', 'quote', 'quoteAuthor'].every((field) => string(p[field], 2500)) && safeUrl(p.ctaUrl) && ['benefits', 'audience'].every((field) => Array.isArray(p[field]) && (p[field] as unknown[]).length <= 20 && (p[field] as unknown[]).every((item) => string(item, 700))) && Array.isArray(p.faq) && p.faq.length <= 25 && p.faq.every((item: unknown) => item && typeof item === 'object' && string((item as Record<string, unknown>).q, 500) && string((item as Record<string, unknown>).a, 2500))
+    }
+    return string(v.heroDescription) && asset(v.heroImage) && string(v.heroImageAlt, 250) && string(v.heroCaption, 250) && string(v.quote, 500) && string(v.quoteAuthor, 200) && string(v.youtubeVideoId, 20) && /^[\w-]{0,20}$/.test(v.youtubeVideoId as string) && !!calendar && string(calendar.intro, 500) && safeUrl(calendar.recapUrl) && safeUrl(calendar.googleCalendarUrl) && !!funding && string(funding.hnGIntro, 2500) && (funding.hnGLogo === '' || asset(funding.hnGLogo)) && Array.isArray(funding.mechanism) && funding.mechanism.length <= 10 && funding.mechanism.every((item: unknown) => string(item, 1000)) && Array.isArray(funding.facultySteps) && funding.facultySteps.length <= 10 && funding.facultySteps.every((item: unknown) => string(item, 500)) && Array.isArray(funding.facultyLinks) && funding.facultyLinks.length <= 10 && funding.facultyLinks.every((item: unknown) => item && typeof item === 'object' && string((item as Record<string, unknown>).title, 200) && safeUrl((item as Record<string, unknown>).url)) && validProgram(competition?.top) && validProgram(competition?.esel) && Array.isArray(v.resources) && v.resources.length === 3 && v.resources.every((item: unknown, index: number) => {
       if (!item || typeof item !== 'object') return false
       const r = item as Record<string, unknown>
       return r.id === ids[index] && ['name', 'description', 'intro', 'photoAlt'].every((field) => string(r[field])) && string(r.photo, 200) && /^[\w.-]+\.(?:png|jpe?g|webp)$/i.test(r.photo as string) && Array.isArray(r.links) && r.links.length <= 12 && r.links.every((link: unknown) => {

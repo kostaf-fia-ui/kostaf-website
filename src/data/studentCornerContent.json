@@ -3,6 +3,77 @@
   "heroImage": "/assets/student-corner/kostaf-team-2025.jpg",
   "heroImageAlt": "Group portrait of KOSTAF FIA UI students",
   "heroCaption": "KOSTAF FIA UI · 2025",
+  "quote": "Knowledge is a treasure, but practice is the key to it.",
+  "quoteAuthor": "Thomas Fuller",
+  "youtubeVideoId": "kXpsaaONhWE",
+  "competition": {
+    "calendar": {
+      "intro": "Track opportunities, revisit past competitions, and plan your next challenge.",
+      "recapUrl": "https://docs.google.com/spreadsheets/d/1q3nSkCUMzH1o2D4_kaFFTgkwJVWLhNjd9sGUPavZl-k/edit?usp=drivesdk",
+      "googleCalendarUrl": "https://bit.ly/COMCAL2026"
+    },
+    "funding": {
+      "hnGIntro": "Dana Abadi HnG adalah bentuk kerja sama HnG dengan Training and Coaching untuk menciptakan lingkungan yang kolaboratif serta saling mendukung dalam mendorong prestasi mahasiswa di ruang lingkup Ilmu Administrasi Fiskal Universitas Indonesia.",
+      "hnGLogo": "/assets/student-corner/hng-logo.png",
+      "mechanism": [
+        "Bagi mahasiswa Ilmu Administrasi Fiskal yang ingin melaksanakan perlombaan dapat mengajukan permintaan bantuan dana dari dana abadi ini.",
+        "Bentuk perlombaan tidak dibatasi dalam bentuk maupun tahap. Bantuan dapat diajukan sejak tahap awal dan tidak harus untuk lomba pajak.",
+        "Penerima bantuan adalah tiga tim pertama dari setiap lomba yang menghubungi dan mengonfirmasi kepada Training and Coaching.",
+        "Tim yang memenangkan lomba atau mendapat bantuan dari pihak lain dapat mengembalikan bantuan dana tersebut kepada Training and Coaching KOSTAF FIA UI 2026."
+      ],
+      "facultySteps": ["Prepare your proposal and required documents", "Submit the funding request to the faculty", "Follow up and complete any requested documents", "Receive confirmation from the faculty"],
+      "facultyLinks": [
+        { "title": "Funding SOP", "url": "https://bit.ly/SOP_PengajuanDanaLomba" },
+        { "title": "Funding application form", "url": "https://bit.ly/PendanaanKompetisiFIA" },
+        { "title": "Required documents", "url": "https://drive.google.com/drive/folders/1-Lnba0o8VyNQnceVeM-Er4npn37x-5HN" }
+      ]
+    },
+    "top": {
+      "tagline": "Stop surviving on luck, start winning with strategy.",
+      "about": "Brought to you by the Training & Coaching Division of KOSTAF FIA UI 2026, TOP helps Fiscal Administration students prepare for taxation and accounting competitions through structured, intensive coaching.",
+      "benefits": ["Go deeper into taxation through routine coaching", "Learn with an experienced coach", "Access targeted materials and exercises", "Exchange ideas and hear insider tips from experts", "Earn an e-certificate for your coaching journey", "Get closer to stepping on that podium"],
+      "audience": ["Active Fiscal Administration students ready to step up", "Students with a passion to learn and a hunger to win", "People committed to seeing the coaching through"],
+      "secretTitle": "TOP Secret Materials",
+      "secretMessage": "Want to see the winning strategy behind this file? Drop your application and unlock your champion era with us!",
+      "ctaUrl": "https://bit.ly/RegistrationTOP2026",
+      "closingTitle": "Ready to enter your Champion Era?",
+      "closingText": "We have the strategy and the coaches. You just need to show up. Bring your commitment, let's bring that trophy home, and step on that podium!",
+      "quote": "Success is where preparation meets opportunity.",
+      "quoteAuthor": "Bobby Unser",
+      "faq": [
+        { "q": "Who can join TOP?", "a": "Active Fiscal Administration students of FIA UI who are committed, eager to learn, and ready to challenge themselves. Beginners and experienced competitors are both welcome." },
+        { "q": "Is there a registration or training fee?", "a": "No. TOP is fully facilitated by the Training & Coaching Division of KOSTAF FIA UI and is free for mentees." },
+        { "q": "Can I join with no competition experience?", "a": "Absolutely. You do not need to be a tax expert. The coaching sessions will guide you step by step." },
+        { "q": "What will I get by joining?", "a": "Weekly coaching with experts, session recordings, competition materials and exercises, plus an e-certificate after completing the program." },
+        { "q": "How long does mentoring last?", "a": "The program runs until September 2026. Coaching can continue as your team progresses through competition stages, from preliminaries to finals." },
+        { "q": "Where will the coaching sessions take place?", "a": "TOP is hybrid, with most sessions held online via Zoom. Intensive offline coaching may be arranged for later competition stages with coach approval." },
+        { "q": "When are the sessions held?", "a": "Applicants vote for their preferred schedule during registration. The final schedule follows the majority preference and avoids regular class hours." },
+        { "q": "Do I need a team before applying?", "a": "No. You can form a team during the program and invite your teammates to join TOP as well." }
+      ]
+    },
+    "esel": {
+      "tagline": "Start to write and be a winner.",
+      "about": "Essay Skill Enhancement Lab (ESEL) is a Training and Coaching program by KOSTAF FIA UI 2026. Through engaging classes and experienced coaches, it helps Fiscal Administration students improve their writing and prepare for essay competitions.",
+      "audience": ["Active Fiscal Administration students from every batch", "Students aspiring to compete nationally or internationally", "People committed to the full class series"],
+      "benefits": ["Master competitive essay writing fundamentals", "Access exclusive materials, templates, and resources", "Get mentoring from experienced essay writers", "Join a supportive learning community", "Earn an e-certificate"],
+      "secretTitle": "ESEL Secret Materials Behind This Door",
+      "secretMessage": "Beyond this door lies a structured path to sharpen your skills and prepare for competition success. Will you take the first step?",
+      "ctaUrl": "https://bit.ly/RegistrationESEL2026",
+      "closingTitle": "What If This Is Where It Starts?",
+      "closingText": "The competition you join. The achievement you earn. The idea you publish. The confidence you gain. Every journey begins with a single step, and ESEL might be yours.",
+      "quote": "",
+      "quoteAuthor": "",
+      "faq": [
+        { "q": "Who can join ESEL?", "a": "Fiscal Administration students from every batch can join, whether they are new to essay writing or already have competition experience." },
+        { "q": "Is there a selection process or fee?", "a": "No. ESEL is open to all Fiscal Administration students without selection or registration fees." },
+        { "q": "Is ESEL only for competitions?", "a": "No. The skills also apply to academic assignments, research projects, and professional writing." },
+        { "q": "Can coaches review my essay?", "a": "Yes. One-on-one mentoring offers feedback, reviews, and proofreading to improve your ideas, structure, and writing quality." },
+        { "q": "What is the schedule?", "a": "Coaching is held every two weeks, from July to November." },
+        { "q": "Will I receive materials and a certificate?", "a": "You will receive learning materials, writing resources, and exercises. Participants who meet the program requirements receive an e-certificate." },
+        { "q": "Is it online or offline?", "a": "Most classes and coaching sessions are held online via Zoom." }
+      ]
+    }
+  },
   "resources": [
     {
       "name": "Knowledge Vault", "id": "knowledge-vault", "icon": "library",
@@ -21,8 +92,9 @@
       "intro": "Browse the Tax Luthor archives by academic year and revisit past editions at your own pace.",
       "photo": "student-taxcussion.jpg", "photoAlt": "A speaker at KOSTAF’s Taxcussion 2026 discussion",
       "links": [
-        { "title": "2023–2024 Compilation", "label": "Tax Luthor archive", "url": "https://drive.google.com/drive/folders/1hCtNbBQ8KBahQ2q0p0GK3QGacwZbxVKA" },
-        { "title": "2022–2023 Compilation", "label": "Tax Luthor archive", "url": "https://drive.google.com/drive/folders/103_dyGW4o8PgM5VdOxENpqNSRvVRjVsl?usp=sharing" }
+        { "title": "YouTube Training & Coaching", "label": "Watch on YouTube", "url": "https://youtube.com/@trainingandcoaching2025?si=JSXrFhZgogbnrMby" },
+        { "title": "Tax Luthor Compilation", "label": "Read the compilation", "url": "https://bit.ly/TaxLuthorCompilation" },
+        { "title": "Tax Luthor Archive", "label": "Browse past editions", "url": "https://drive.google.com/drive/folders/103_dyGW4o8PgM5VdOxENpqNSRvVRjVsl" }
       ]
     },
     {
@@ -30,10 +102,7 @@
       "description": "Find information and support for competitions.",
       "intro": "Looking for your next competition? Use the 2025 recap to see past opportunities, then visit the Vault for prep materials.",
       "photo": "student-competition.jpg", "photoAlt": "FIA UI students holding their Deloitte Tax Challenge awards",
-      "links": [
-        { "title": "Competition Calendar", "label": "2025 recap", "url": "https://bit.ly/COMCALRECAP2025" },
-        { "title": "Competition Materials", "label": "Jump to Knowledge Vault", "url": "#knowledge-vault" }
-      ]
+      "links": []
     }
   ]
 }

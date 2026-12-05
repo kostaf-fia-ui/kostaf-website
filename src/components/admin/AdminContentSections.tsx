@@ -1,5 +1,6 @@
 import type studentSeed from '../../data/studentCornerContent.json'
 import type taxploreSeed from '../../data/taxploreContent.json'
+import { StudentCornerCompetitionEditor } from './StudentCornerCompetitionEditor'
 
 export type StudentContent = typeof studentSeed
 export type TaxploreContent = typeof taxploreSeed
@@ -39,6 +40,7 @@ export function StudentCornerEditor({ value, onChange }: StudentProps) {
       </div>)}
       <button className="admin-add-button" onClick={() => updateResource(index, { links: [...resource.links, { title: '', label: '', url: '' }] })}>+ Add link</button>
     </div>)}
+    <StudentCornerCompetitionEditor value={value} onChange={onChange} />
   </div>
 }
 
